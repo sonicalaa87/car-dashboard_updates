@@ -762,6 +762,22 @@
   @keyframes hsLinesMove { from{background-position:120% 0} to{background-position:-40% 0} }
   .hs-car.fast .hs-speedlines { opacity:1; animation:hsLinesMove .55s linear infinite; }
   .hs-car img { transition:transform .35s ease-out, filter .35s ease-out; }
+
+  /* ===== v8.8 car running on a road ===== */
+  .hs-road { position:relative; width:100%; height:64px; margin-top:2px;
+    border-radius:0 0 16px 16px; overflow:hidden;
+    background:linear-gradient(180deg,#3a2b3f 0%,#241a2e 30%,#171021 100%);
+    transform:perspective(220px) rotateX(38deg); transform-origin:top center; }
+  .hs-road::before, .hs-road::after { content:''; position:absolute; top:0; bottom:0;
+    width:6px; background:linear-gradient(180deg,#ffb454,#ff2d95); opacity:.9; }
+  .hs-road::before { left:9%; transform:skewX(14deg); }
+  .hs-road::after { right:9%; transform:skewX(-14deg); }
+  .hs-lane { position:absolute; left:50%; top:-70px; bottom:-70px; width:9px;
+    margin-left:-4.5px;
+    background:repeating-linear-gradient(180deg,#ffe259 0 34px,transparent 34px 64px);
+    animation:hsLaneRun 1s linear infinite; animation-play-state:paused; }
+  @keyframes hsLaneRun { from{transform:translateY(0)} to{transform:translateY(64px)} }
+  .hs-car img { max-height:196px; }
 </style>
 <link href="map/libs/maplibre-gl.css" rel="stylesheet">
 <script src="map/libs/maplibre-gl.js"></script>
@@ -965,6 +981,7 @@
     </div>
     <div class="hs-card hs-car" id="hsCarCard"><div class="hs-speedlines"></div>
       <img src="assets/hero-garage.webp" alt="">
+      <div class="hs-road"><div class="hs-lane" id="hsLane"></div></div>
       <div class="hs-brand" id="hsBrand">DAEWOO LANOS 2007</div>
     </div>
     <div class="hs-card">
@@ -2117,6 +2134,15 @@
       ' drop-shadow(0 0 ' + Math.round(6 + t * 30) + 'px rgba(255,140,40,' +
       (0.25 + t * 0.6).toFixed(2) + '))';
     card.classList.toggle('fast', v >= 60);
+    var lane = document.getElementById('hsLane');
+    if (lane) {
+      if (v > 3) {
+        lane.style.animationPlayState = 'running';
+        lane.style.animationDuration = Math.max(0.14, 2.6 - v / 55).toFixed(2) + 's';
+      } else {
+        lane.style.animationPlayState = 'paused';
+      }
+    }
   }, 160);
 
   // ---- Offline place search + voice search + road speed limit ----
