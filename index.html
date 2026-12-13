@@ -722,6 +722,36 @@
   .hs-ptimes .pt:nth-child(5){animation-delay:2s}
   @keyframes hsClockFlicker { 0%,100%{opacity:1} 92%{opacity:1} 94%{opacity:.55} 96%{opacity:1} 98%{opacity:.7} }
   .hs-clock { animation:hsClockFlicker 7s linear infinite; }
+
+  /* ===== v8.6 harmonious palette (no navy) ===== */
+  .home-simple { background:
+      radial-gradient(600px 300px at 80% -5%, rgba(255,45,149,.55), transparent 60%),
+      radial-gradient(700px 380px at 10% 110%, rgba(255,117,24,.42), transparent 60%),
+      linear-gradient(165deg,#3b0f4f 0%,#6d1259 38%,#b5174a 68%,#ff6b35 115%); }
+  .hs-card { background:linear-gradient(165deg,rgba(84,20,92,.66),rgba(46,8,56,.80));
+    border-color:rgba(255,105,180,.80);
+    box-shadow:0 0 26px rgba(255,45,149,.45), inset 0 0 30px rgba(255,117,24,.14); }
+  .hs-car img { border-color:rgba(255,180,84,.85);
+    box-shadow:0 0 30px rgba(255,140,40,.55); }
+  .hs-speed { text-shadow:4px 4px 0 #ff7518,0 0 42px rgba(255,140,40,.85); }
+  .hs-unit { color:#ffd6a5; }
+  .hs-clock { text-shadow:3px 3px 0 #ff2d95,-2px -2px 0 rgba(255,180,84,.85),
+      0 0 34px rgba(255,45,149,.7); }
+  .hs-name { background:linear-gradient(90deg,#ffe259,#ff8c42,#ff2d95,#ffe259);
+    -webkit-background-clip:text; background-clip:text; }
+  .hs-brand { background:linear-gradient(90deg,#fff,#ffd6ec,#ffb454,#fff);
+    -webkit-background-clip:text; background-clip:text; }
+  .hs-dock button { background:linear-gradient(165deg,rgba(109,18,89,.88),rgba(59,15,79,.94));
+    border-color:rgba(255,180,84,.85);
+    box-shadow:0 0 20px rgba(255,140,40,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .hs-dock button:nth-child(odd) { border-color:rgba(255,45,149,.9);
+    box-shadow:0 0 20px rgba(255,45,149,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+  @keyframes hsSpeedGlow { 0%,100%{text-shadow:4px 4px 0 #ff7518,0 0 34px rgba(255,140,40,.7)}
+    50%{text-shadow:4px 4px 0 #ff2d95,0 0 62px rgba(255,45,149,.95)} }
+  @keyframes hsNeonPulse { 0%,100%{box-shadow:0 0 20px rgba(255,45,149,.35),inset 0 0 30px rgba(255,117,24,.10)}
+    50%{box-shadow:0 0 42px rgba(255,45,149,.78),inset 0 0 46px rgba(255,117,24,.24)} }
+  @keyframes hsPtGlow { 0%,100%{border-color:rgba(255,105,180,.45)}
+    50%{border-color:rgba(255,180,84,.98)} }
 </style>
 <link href="map/libs/maplibre-gl.css" rel="stylesheet">
 <script src="map/libs/maplibre-gl.js"></script>
