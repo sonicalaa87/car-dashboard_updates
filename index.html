@@ -630,6 +630,53 @@
   .tele-row { font-size: 15px; }
   .tele-row b { font-size: 15px; }
   .credit { font-size: 14px; }
+
+  /* ===== v8.4 GTA VI Vice City home ===== */
+  .home-simple { overflow:hidden; padding:20px 30px;
+    background:
+      radial-gradient(600px 300px at 80% -5%, rgba(255,45,149,.55), transparent 60%),
+      radial-gradient(700px 380px at 10% 110%, rgba(0,229,255,.40), transparent 60%),
+      linear-gradient(165deg,#2b0a4a 0%,#57104f 38%,#a4133c 68%,#ff6b35 115%); }
+  .home-simple::before { content:''; position:absolute; left:50%; top:118px;
+    width:340px; height:340px; margin-left:-170px; border-radius:50%;
+    background:linear-gradient(180deg,#ffe259,#ff7518 55%,#ff2d95);
+    opacity:.45; filter:blur(2px); pointer-events:none;
+    -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 26px,transparent 26px 34px);
+    mask-image:repeating-linear-gradient(180deg,#000 0 26px,transparent 26px 34px); }
+  .home-simple::after { content:'\1F334'; position:absolute; bottom:-46px;
+    inset-inline-start:-26px; font-size:220px; opacity:.32;
+    filter:brightness(0); pointer-events:none; }
+  .hs-top, .hs-mid, .hs-dock { position:relative; z-index:2; }
+  .hs-name { font-size:29px; font-weight:900; font-style:italic; white-space:nowrap;
+    background:linear-gradient(90deg,#ffe259,#ff2d95,#00e5ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 10px rgba(255,45,149,.65)); }
+  .hs-clock { font-size:68px; font-weight:900; font-style:italic;
+    text-shadow:3px 3px 0 #ff2d95,-2px -2px 0 rgba(0,229,255,.8),
+      0 0 34px rgba(255,45,149,.7); }
+  .hs-date { color:#ffe9f6; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+  .hs-card { background:linear-gradient(165deg,rgba(43,10,74,.72),rgba(20,4,40,.82));
+    border:2px solid rgba(255,45,149,.75);
+    box-shadow:0 0 26px rgba(255,45,149,.45), inset 0 0 30px rgba(0,229,255,.12); }
+  .hs-speed { font-size:118px; font-weight:900; font-style:italic;
+    text-shadow:4px 4px 0 #00b4d8,0 0 42px rgba(0,229,255,.8); }
+  .hs-unit { color:#7df9ff; font-weight:900; }
+  .hs-car img { border:2px solid rgba(0,229,255,.7);
+    box-shadow:0 0 30px rgba(0,229,255,.5); }
+  .hs-brand { font-weight:900; font-style:italic; letter-spacing:3px;
+    background:linear-gradient(90deg,#fff,#ffd6ec,#7df9ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hs-pnext { color:#ffe259; text-shadow:0 0 18px rgba(255,180,0,.8); }
+  .hs-ptimes .pt { background:rgba(255,45,149,.16);
+    border:1.5px solid rgba(255,105,180,.55); }
+  .hs-ptimes .pt small { color:#ffd6ec; }
+  .hs-dock button { height:78px; font-weight:900; font-style:italic;
+    background:linear-gradient(165deg,rgba(87,16,79,.85),rgba(30,5,55,.92));
+    border:2px solid rgba(0,229,255,.75);
+    box-shadow:0 0 20px rgba(0,229,255,.4), inset 0 1px 0 rgba(255,255,255,.25); }
+  .hs-dock button:nth-child(odd) { border-color:rgba(255,45,149,.85);
+    box-shadow:0 0 20px rgba(255,45,149,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .hs-full { z-index:3; color:#ffd6ec; border-color:rgba(255,105,180,.6); }
 </style>
 <link href="map/libs/maplibre-gl.css" rel="stylesheet">
 <script src="map/libs/maplibre-gl.js"></script>
