@@ -3602,9 +3602,16 @@
     var b = document.getElementById('duaBanner');
     b.classList.remove('hidden');
     setTimeout(function () { b.classList.add('hidden'); }, 20000);
-    if (window.CarDash && window.CarDash.speak) {
-      try { window.CarDash.speak(DUA_RUKUB); } catch (e) {}
-    }
+    var tries = 0;
+    var speakDua = function () {
+      if (window.CarDash && window.CarDash.speak) {
+        try { window.CarDash.speak(DUA_RUKUB); } catch (e) {}
+      }
+    };
+    speakDua();
+    // TTS engine may still be warming up on cold start: retry twice.
+    setTimeout(speakDua, 3500);
+    setTimeout(speakDua, 8000);
   }, 1800);
 
   // ---- Theme store: 10 built-in themes, applied instantly, saved on device ----
