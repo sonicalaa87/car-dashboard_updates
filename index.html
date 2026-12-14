@@ -1741,6 +1741,16 @@
   var cv = { on: false, canvas: null, ctx: null, tiles: {}, dirs: {},
              header: null, root: null, pin: null, drag: null, raf: 0 };
   function cvFetchRange(off, len) {
+    if (window.CarDash && window.CarDash.readMapRange) {
+      try {
+        var b64 = window.CarDash.readMapRange(off, len);
+        if (b64) {
+          var bin = atob(b64), u8 = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          return Promise.resolve(u8.buffer);
+        }
+      } catch (e) { /* fall through to fetch */ }
+    }
     var url = 'https://offline.local/map/egypt.pmtiles';
     var range = 'bytes=' + off + '-' + (off + len - 1);
     return fetch(url, { headers: { Range: range } })
@@ -3570,6 +3580,18 @@
   document.getElementById('duaBanner').addEventListener('click', function () {
     this.classList.add('hidden');
   });
+  // Dua spoken aloud on opening the app (Alaa's request 2026-12-14),
+  // banner shown with it; once per opening.
+  setTimeout(function () {
+    duaShown = true;
+    document.getElementById('duaText').textContent = DUA_RUKUB;
+    var b = document.getElementById('duaBanner');
+    b.classList.remove('hidden');
+    setTimeout(function () { b.classList.add('hidden'); }, 20000);
+    if (window.CarDash && window.CarDash.speak) {
+      try { window.CarDash.speak(DUA_RUKUB); } catch (e) {}
+    }
+  }, 1800);
 
   // ---- Theme store: 10 built-in themes, applied instantly, saved on device ----
   var THEMES = [
