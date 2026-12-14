@@ -864,6 +864,9 @@
     padding:14px 6px; backdrop-filter:blur(12px);
     box-shadow:0 16px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.3); }
   .ts-tile .ic { color:#e8c476; display:flex; }
+
+  /* v9.3 car locked center */
+  .ts-carimg { left:50%; margin-left:-105px; transform:none; }
 </style>
 <link href="map/libs/maplibre-gl.css" rel="stylesheet">
 <script src="map/libs/maplibre-gl.js"></script>
@@ -2238,7 +2241,7 @@
     var t = Math.min(v, 140) / 140;
     var shake = v > 5 ? (Math.random() - 0.5) * (1 + t * 3.2) : 0;
     img.style.animation = v > 5 ? 'none' : '';
-    img.style.transform = 'translateX(calc(-50% + ' + shake.toFixed(1) + 'px))' +
+    img.style.transform = 'translateX(' + shake.toFixed(1) + 'px)' +
       ' translateY(' + (-t * 6).toFixed(1) + 'px)' +
       ' scale(' + (1 + t * 0.05).toFixed(3) + ')';
     img.style.filter = 'brightness(' + (1 + t * 0.22).toFixed(2) +
