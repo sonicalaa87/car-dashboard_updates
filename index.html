@@ -1741,11 +1741,36 @@
   var cv = { on: false, canvas: null, ctx: null, tiles: {}, dirs: {},
              header: null, root: null, pin: null, drag: null, raf: 0 };
   function cvFetchRange(off, len) {
-    return fetch('https://offline.local/map/egypt.pmtiles', {
-      headers: { Range: 'bytes=' + off + '-' + (off + len - 1) } })
-      .then(function (r) { return r.arrayBuffer(); });
+    var url = 'https://offline.local/map/egypt.pmtiles';
+    var range = 'bytes=' + off + '-' + (off + len - 1);
+    return fetch(url, { headers: { Range: range } })
+      .then(function (r) {
+        if (!r.ok && r.status !== 206) throw new Error('http ' + r.status);
+        return r.arrayBuffer();
+      })
+      .catch(function () {
+        // XHR fallback (some WebViews block fetch from file:// pages)
+        return new Promise(function (resolve, reject) {
+          var x = new XMLHttpRequest();
+          x.open('GET', url, true);
+          x.responseType = 'arraybuffer';
+          x.setRequestHeader('Range', range);
+          x.onload = function () {
+            if (x.response && x.response.byteLength) resolve(x.response);
+            else reject(new Error('xhr empty ' + x.status));
+          };
+          x.onerror = function () { reject(new Error('xhr error')); };
+          x.send();
+        });
+      });
+  }
+  function cvDiag(msg) {
+    var m = document.getElementById('mapMsg');
+    if (m) { m.classList.remove('hidden'); m.textContent = msg; }
   }
   function cvGunzip(buf) {
+    if (typeof DecompressionStream === 'undefined')
+      return Promise.reject(new Error('no-gunzip'));
     var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
     return new Response(stream).arrayBuffer();
   }
@@ -1791,7 +1816,9 @@
       return cvFetchRange(cv.header.rootOff, cv.header.rootLen);
     }).then(cvGunzip).then(function (buf) {
       cv.root = cvParseDir(buf); cb();
-    }).catch(function () { /* leave blank; message stays */ });
+    }).catch(function (e) {
+      cvDiag('الخريطة مش قادرة تقرا ملف مصر: ' + (e && e.message ? e.message : e));
+    });
   }
   function cvFindEntry(tid, cb) {
     var root = cv.root;
