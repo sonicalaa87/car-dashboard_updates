@@ -368,7 +368,14 @@ function navGo(key,label){var sv=navSaved(key);
   var dest=sv?(sv.lat+','+sv.lng):(NAV_DEFAULT[key]||label);
   var url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving';
   toast('جاري فتح الملاحة إلى '+(key==='home'?'البيت':'الشغل')+'…');
-  setTimeout(function(){location.href=url},350)}
+  var parts=String(dest).split(','),lat=parseFloat(parts[0]),lng=parseFloat(parts[1]);
+  setTimeout(function(){
+    try{
+      if(window.CarDash&&CarDash.navigateTo&&isFinite(lat)&&isFinite(lng)){
+        if(CarDash.navigateTo(lat,lng,label))return}
+      if(window.CarDash&&CarDash.openUrl){if(CarDash.openUrl(url))return}
+    }catch(e){}
+    location.href=url},350)}
 function navBind(id,key,label){var el=$(id);if(!el)return;var timer=0,long=false;
   function start(e){long=false;timer=setTimeout(function(){long=true;
     if(mapState.gpsLat!=null&&mapState.gpsLng!=null){
