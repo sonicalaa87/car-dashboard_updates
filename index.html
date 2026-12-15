@@ -146,6 +146,44 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .dock button.on{background:#e6f4f1}
 .cover{box-shadow:0 10px 20px rgba(20,24,29,.18)}
 .navtile small,.navtile .saved{color:#fff!important}
+
+/* ===== text clarity v12.0 ===== */
+body{font-weight:700;color:#0b1220}
+#date{font-size:19px;color:#17202b;font-weight:800}
+.chip{font-size:18px;font-weight:900}
+.unit{font-size:16px;color:#065f56}
+.name{font-size:19px;color:#17202b}
+.trip .h{font-size:20px;color:#065f56}
+.trow small{font-size:18px;font-weight:900;color:#17202b}
+.trow b{font-size:24px}
+.trow b span{font-size:15px;color:#065f56;font-weight:900}
+.tlast{font-size:17px;font-weight:900;color:#17202b}
+#song{font-size:26px}
+#artist{font-size:19px;color:#17202b;font-weight:800}
+.prayer .h{font-size:20px;color:#17202b}
+.pt small{font-size:18px;font-weight:900;color:#17202b}
+.pt b{font-size:23px}
+.pt.next small{color:#ffd166}
+.navtile{font-size:28px;font-weight:900}
+.navtile small{font-size:16px;font-weight:900}
+.tile{font-size:20px}
+.tile small{font-size:15px;color:#17202b;font-weight:800}
+.maphint{font-size:18px;font-weight:900}
+.mapopen{font-size:17px;color:#0b1220}
+.homemap-ctrl button.followbtn{font-size:17px;font-weight:900;color:#065f56}
+.credit{font-size:16px;font-weight:900;color:#17202b;background:rgba(255,255,255,.94)}
+.dock button{font-size:19px;font-weight:900;color:#17202b}
+.dock button.on{color:#065f56}
+.appbtn{font-size:18px}
+.mname small{font-size:16px;color:#17202b;font-weight:800}
+.msub{font-size:17px;color:#17202b;font-weight:800}
+#dua p{font-weight:800;color:#0b1220}
+
+.top{height:58px}.col{gap:6px}.card{padding:8px 14px}
+#gauge{width:172px;height:142px}.cover{width:46px;height:46px}#play{width:46px;height:46px}
+.navtile{padding:10px 14px}.pt{padding:4px 2px}.prayer .h{margin-bottom:5px}
+.trow{padding:4px 12px;margin-bottom:4px}.dock{height:68px}
+.prayer{padding-bottom:6px}.pt b{line-height:1.15}
 </style>
 </head>
 <body data-homeSimple="1">
@@ -578,7 +616,7 @@ $('dua').addEventListener('click',function(){this.classList.add('hidden')});
 $('duaBtn').addEventListener('click',playDua);
 setTimeout(playDua,1200);
 /* ---- offline canvas map (PMTiles via native bridge) ---- */
-  var mapState = { lat: 30.0444, lng: 31.2357, zoom: 15, follow: true,
+  var mapState = { lat: 30.0444, lng: 31.2357, zoom: 15.5, follow: true,
                    gpsLat: null, gpsLng: null, bearing: -1,
                    gl: null, marker: null, ready: false, failed: false };
   // ---- Canvas fallback map (for head units without WebGL) ----
@@ -787,10 +825,10 @@ setTimeout(playDua,1200);
     var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * 256;
     return [x, y];
   }
-  var CV_ROAD = { motorway: ['#e8930c', 5.5], trunk: ['#f0b35e', 5],
-    primary: ['#f5cf87', 4.5], secondary: ['#ffffff', 4], tertiary: ['#ffffff', 3.2],
-    residential: ['#ffffff', 2.6], living_street: ['#f4f6f8', 2],
-    service: ['#eef1f4', 1.8], unclassified: ['#ffffff', 2.6], track: ['#d9cfb8', 1.4] };
+  var CV_ROAD = { motorway: ['#f97316', 7], trunk: ['#f59e0b', 6.5],
+    primary: ['#fbbf24', 6], secondary: ['#ffffff', 5], tertiary: ['#ffffff', 4.2],
+    residential: ['#ffffff', 3.6], living_street: ['#f8fafc', 3],
+    service: ['#f1f5f9', 2.6], unclassified: ['#ffffff', 3.6], track: ['#c9b992', 2] };
   var cvLastDraw = 0;
   function cvDraw(force) {
     if (!cv.on || !cv.ctx || document.hidden) return;
@@ -811,7 +849,7 @@ setTimeout(playDua,1200);
       }
       var ctx = cv.ctx;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#e9efe9'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#e3ddca'; ctx.fillRect(0, 0, W, H);
       var zoom = Math.max(5, Math.min(16, mapState.zoom));
       var z = Math.max(5, Math.min(14, Math.round(zoom)));
       var scale = Math.pow(2, zoom - z);
@@ -845,20 +883,20 @@ setTimeout(playDua,1200);
         });
       }
       drawLayer('earth', function (f, tx, ty) {
-        ctx.fillStyle = '#f2f0e9'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#e8e2cf'; path(f, tx, ty); ctx.fill();
       });
       drawLayer('landuse', function (f, tx, ty) {
         var kind = f.props.kind || '';
-        ctx.fillStyle = /park|grass|forest|wood|meadow/.test(kind) ? '#d7e8d2' :
-          /university|school|hospital/.test(kind) ? '#e6e2f2' : '#ece9e0';
+        ctx.fillStyle = /park|grass|forest|wood|meadow/.test(kind) ? '#a9d69a' :
+          /university|school|hospital/.test(kind) ? '#c9bfe8' : '#ddd5bd';
         path(f, tx, ty); ctx.fill();
       });
       drawLayer('water', function (f, tx, ty) {
-        ctx.fillStyle = '#b7d7ec'; ctx.strokeStyle = '#8fbcd9'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#6fb3e0'; ctx.strokeStyle = '#3d84b8'; ctx.lineWidth = 2;
         path(f, tx, ty); if (f.type === 3) ctx.fill(); else ctx.stroke();
       });
       drawLayer('buildings', function (f, tx, ty) {
-        ctx.fillStyle = '#e0dacb'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#c9bb9c'; path(f, tx, ty); ctx.fill();
       });
       // roads: minor first, major last
       var order = ['track', 'service', 'living_street', 'residential', 'unclassified',
@@ -867,7 +905,7 @@ setTimeout(playDua,1200);
         drawLayer('roads', function (f, tx, ty) {
           if ((f.props.kind_detail || '') !== kd) return;
           var st = CV_ROAD[kd];
-          ctx.strokeStyle = '#c9ced6'; ctx.lineWidth = Math.max(1.6, (st[1] + 1.6) * scale * (z >= 13 ? 1.4 : 1));
+          ctx.strokeStyle = '#4b5563'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * (z >= 13 ? 1.5 : 1));
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           path(f, tx, ty); ctx.stroke();
           ctx.strokeStyle = st[0]; ctx.lineWidth = Math.max(1, st[1] * scale * (z >= 13 ? 1.4 : 1));
@@ -882,9 +920,9 @@ setTimeout(playDua,1200);
         if (!nm || !f.paths[0]) return;
         var k = 256 / f.extent, pt = f.paths[0][0];
         var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        ctx.font = '700 ' + (z >= 13 ? 17 : 20) + 'px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 4;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#334155'; ctx.fillText(nm, px, py);
+        ctx.font = '800 ' + (z >= 13 ? 24 : 27) + 'px Cairo, sans-serif';
+        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 6;
+        ctx.strokeText(nm, px, py); ctx.fillStyle = '#0b1220'; ctx.fillText(nm, px, py);
       });
       var labelBoxes = [];
       if (z >= 14) drawLayer('pois', function (f, tx, ty) {
@@ -894,12 +932,12 @@ setTimeout(playDua,1200);
         var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
         for (var bi = 0; bi < labelBoxes.length; bi++) {
           var bb = labelBoxes[bi];
-          if (Math.abs(bb[0] - px) < 95 && Math.abs(bb[1] - py) < 24) return;
+          if (Math.abs(bb[0] - px) < 130 && Math.abs(bb[1] - py) < 32) return;
         }
         labelBoxes.push([px, py]);
-        ctx.font = '600 13px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#64748b'; ctx.fillText(nm, px, py);
+        ctx.font = '800 20px Cairo, sans-serif';
+        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 5;
+        ctx.strokeText(nm, px, py); ctx.fillStyle = '#17202b'; ctx.fillText(nm, px, py);
       });
       // search pin
       if (cv.pin) {
