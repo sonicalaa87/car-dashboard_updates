@@ -63,6 +63,11 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .mapcard{position:relative;border-radius:26px;overflow:hidden;background:#e9efe9;box-shadow:0 14px 34px rgba(20,24,29,.14);min-height:0}
 #homeMapWrap{position:absolute;inset:0}
 #homeMapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#6b7480}
+.homemap-ctrl{position:absolute;top:64px;left:14px;z-index:6;display:flex;flex-direction:column;gap:9px}
+.homemap-ctrl button{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(20,24,29,.2);font-size:26px;font-weight:900;color:#14181d}
+.homemap-ctrl button.followbtn{font-size:15px;color:#0f766e}
+.homemap-ctrl button.paused{background:#0f766e;color:#fff}
+.maphint{position:absolute;top:14px;inset-inline-end:14px;z-index:5;background:rgba(20,24,29,.72);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:800;pointer-events:none}
 .mapopen{position:absolute;top:14px;inset-inline-start:14px;z-index:5;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(20,24,29,.16)}
 .carscene{position:absolute;bottom:14px;inset-inline-end:14px;width:132px;height:196px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#334155,#1e293b);border:3px solid rgba(255,255,255,.9);box-shadow:0 18px 38px rgba(20,24,29,.35);z-index:5}
 #sky{position:absolute;inset:0;pointer-events:none}
@@ -84,6 +89,11 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .dock{height:76px;background:#fff;border-top:1px solid #e6eaef;display:flex;align-items:center;justify-content:space-around;padding:0 36px;flex:none}
 .dock button{font-size:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;color:#3c434c}
 .dock button.on{color:#0f766e}
+.appsgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.appbtn{background:#fff;border-radius:22px;padding:18px 8px 14px;box-shadow:0 6px 18px rgba(20,24,29,.06);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px;font-weight:900;color:#14181d}
+.appbtn .ava{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
+.appbtn small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appsmsg{text-align:center;font-size:19px;font-weight:800;color:#6b7480;padding:40px}
 /* ===== panels (light) ===== */
 .panel{position:absolute;inset:0;z-index:20;background:#f5f7f9;display:flex;flex-direction:column}
 .phead{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
@@ -155,6 +165,12 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <div class="mapcard">
         <div id="homeMapWrap"><div id="homeMapMsg">جاري تحميل الخريطة الأوفلاين…</div></div>
         <button class="mapopen" data-act="map">الخريطة كاملة</button>
+        <div class="maphint">اسحب الخريطة بإيدك</div>
+        <div class="homemap-ctrl">
+          <button id="homeZoomIn" aria-label="تكبير الخريطة">+</button>
+          <button id="homeZoomOut" aria-label="تصغير الخريطة">−</button>
+          <button id="homeFollow" class="followbtn" aria-label="ارجع لموقعي">موقعي</button>
+        </div>
         <div class="carscene">
           <div id="sky"></div>
           <div class="road"><div class="lane" id="lane1" style="left:16%"></div><div class="lane" id="lane2" style="right:16%"></div></div>
@@ -173,6 +189,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <button data-act="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>واتساب</button>
       <button data-act="maint"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>الصيانة</button>
       <button data-act="adhkar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="6.5" cy="8" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><circle cx="5" cy="13.5" r="2.2"/><circle cx="19" cy="13.5" r="2.2"/><circle cx="8" cy="18.5" r="2.2"/><circle cx="16" cy="18.5" r="2.2"/></svg></span>أذكار</button>
+      <button data-act="apps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>كل التطبيقات</button>
       <button data-act="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></span>الإعدادات</button>
     </div>
   </div>
@@ -191,6 +208,11 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
     </div>
   </div>
 
+  <div class="panel hidden" id="appsPanel">
+    <div class="phead"><h2>كل التطبيقات</h2><button class="close" data-close>رجوع</button></div>
+    <div class="scroll"><div class="appsgrid" id="appsGrid"></div></div>
+  </div>
+
   <div class="panel hidden" id="maintPanel">
     <div class="phead"><h2>صيانة عربيتي</h2><button class="close" data-close>رجوع</button></div>
     <div class="scroll" id="maintScroll"></div>
@@ -202,7 +224,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v11.6</span></div>
+      <div class="srow"><span>النسخة</span><span>v11.8</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -388,28 +410,60 @@ function navBind(id,key,label){var el=$(id);if(!el)return;var timer=0,long=false
   el.addEventListener('mousedown',start);el.addEventListener('mouseup',cancel);el.addEventListener('mouseleave',cancel);
   el.addEventListener('click',function(){if(long){long=false;return}navGo(key,label)})}
 navBind('navHome','home','Home');navBind('navWork','work','Work');navRefresh();
+/* ---- app drawer (launcher) ---- */
+var appsCache=null;
+function renderApps(){var g=$('appsGrid');if(!g)return;
+  if(!window.CarDash||!window.CarDash.listApps){
+    g.innerHTML='<div class="appsmsg">درج التطبيقات محتاج تثبيت النسخة الجديدة من البرنامج مرة واحدة</div>';return}
+  if(!appsCache){try{appsCache=JSON.parse(window.CarDash.listApps()||'[]')}catch(e){appsCache=[]}}
+  if(!appsCache.length){g.innerHTML='<div class="appsmsg">مفيش تطبيقات ظاهرة</div>';return}
+  var colors=['#0f766e','#2456c4','#b45309','#be185d','#6d28d9','#0369a1','#15803d','#c2410c'];
+  g.innerHTML='';
+  appsCache.forEach(function(app,i){
+    var b=document.createElement('button');b.className='appbtn';
+    var av=document.createElement('span');av.className='ava';
+    av.style.background=colors[i%colors.length];
+    av.textContent=(app.label||'?').trim().charAt(0).toUpperCase();
+    var nm=document.createElement('small');nm.textContent=app.label||app.package;
+    b.appendChild(av);b.appendChild(nm);
+    b.addEventListener('click',function(){
+      var ok=false;try{ok=window.CarDash.launchApp(app.package)}catch(e){}
+      if(!ok)toast('مش قادر أفتح '+ (app.label||''))});
+    g.appendChild(b)})}
 /* ---- panels ---- */
 var mapOpen=false,panelOpen=false;
-function showPanel(id){['mapPanel','maintPanel','setPanel'].forEach(function(p){$(p).classList.toggle('hidden',p!==id)});
+function showPanel(id){['mapPanel','maintPanel','setPanel','appsPanel'].forEach(function(p){$(p).classList.toggle('hidden',p!==id)});
   panelOpen=!!id;mapOpen=(id==='mapPanel');
   if(mapOpen){requestAnimationFrame(function(){startCanvasMap('mapWrap');cvDraw(true)})}
   else if(cv.canvas){$('homeMapWrap').appendChild(cv.canvas);requestAnimationFrame(function(){cvDraw(true)})}
-  if(id==='maintPanel')renderMaint()}
+  if(id==='maintPanel')renderMaint();if(id==='appsPanel')renderApps()}
 document.querySelectorAll('[data-close]').forEach(function(b){
   b.addEventListener('click',function(){showPanel(null)})});
 document.querySelectorAll('[data-act]').forEach(function(b){
   b.addEventListener('click',function(){var a=b.getAttribute('data-act');
     if(a==='map')showPanel('mapPanel');
     else if(a==='maint')showPanel('maintPanel');
+    else if(a==='apps')showPanel('appsPanel');
     else if(a==='settings')showPanel('setPanel');
     else if(a==='wa')launch(['com.whatsapp'],'واتساب');
     else if(a==='anghami')launch(['com.anghami','com.spotify.music','com.google.android.apps.youtube.music'],'أنغامي');
     else if(a==='adhkar')launch(['com.alaa.adhkar'],'أذكار')})});
+/* ---- manual map move: pause follow, resume after 10s idle ---- */
+var followTimer=0;
+function followUI(){var b=$('homeFollow');if(b)b.classList.toggle('paused',!mapState.follow);
+  var f=$('followBtn');if(f)f.classList.toggle('off',!mapState.follow)}
+function resumeFollow(){clearTimeout(followTimer);mapState.follow=true;
+  if(mapState.gpsLat!=null){mapState.lat=mapState.gpsLat;mapState.lng=mapState.gpsLng}
+  followUI();cvDraw(true)}
+function pauseFollow(){mapState.follow=false;followUI();
+  clearTimeout(followTimer);followTimer=setTimeout(resumeFollow,10000)}
+function homeZoom(d){mapState.zoom=Math.max(5,Math.min(16,mapState.zoom+d));pauseFollow();cvDraw(true)}
+$('homeZoomIn').addEventListener('click',function(){homeZoom(1)});
+$('homeZoomOut').addEventListener('click',function(){homeZoom(-1)});
+$('homeFollow').addEventListener('click',function(){mapState.zoom=Math.max(mapState.zoom,15);resumeFollow()});
 $('zoomIn').addEventListener('click',function(){mapState.zoom=Math.min(16,mapState.zoom+1);cvDraw(true)});
 $('zoomOut').addEventListener('click',function(){mapState.zoom=Math.max(5,mapState.zoom-1);cvDraw(true)});
-$('followBtn').addEventListener('click',function(){mapState.follow=true;
-  if(mapState.gpsLat!=null){mapState.lat=mapState.gpsLat;mapState.lng=mapState.gpsLng}
-  mapState.zoom=Math.max(mapState.zoom,15);this.classList.remove('off');cvDraw(true)});
+$('followBtn').addEventListener('click',function(){mapState.zoom=Math.max(mapState.zoom,15);resumeFollow()});
 $('dimBtn').addEventListener('click',function(){$('dim').classList.toggle('hidden')});
 $('sysBtn').addEventListener('click',function(){
   if(window.CarDash&&window.CarDash.openSettings){try{window.CarDash.openSettings();return}catch(e){}}
@@ -854,30 +908,68 @@ setTimeout(playDua,1200);
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;direction:ltr;touch-action:none';
     wrap.appendChild(canvas);
     cv.canvas = canvas; cv.ctx = canvas.getContext('2d');
-    canvas.addEventListener('pointerdown', function (e) {
-      cv.drag = { x: e.clientX, y: e.clientY, lat: mapState.lat, lng: mapState.lng };
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', function (e) {
-      if (!cv.drag) return;
+    var pointers = {}, pinch = null;
+    function stageScale() {
+      var r = canvas.getBoundingClientRect();
+      return canvas.clientWidth ? r.width / canvas.clientWidth : 1;
+    }
+    function panTo(dxCss, dyCss, fromLat, fromLng) {
       var z = Math.max(5, Math.min(14, Math.round(mapState.zoom)));
       var scale = Math.pow(2, mapState.zoom - z);
-      var c = cvProject(cv.drag.lat, cv.drag.lng, z);
-      var nx = c[0] - (e.clientX - cv.drag.x) / scale;
-      var ny = c[1] - (e.clientY - cv.drag.y) / scale;
+      var c = cvProject(fromLat, fromLng, z);
+      var nx = c[0] - dxCss / scale;
+      var ny = c[1] - dyCss / scale;
       var n = Math.pow(2, z);
       mapState.lng = nx / (n * 256) * 360 - 180;
       var yy = ny / (n * 256);
       mapState.lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * yy))) * 180 / Math.PI;
-      mapState.follow = false;
-      document.getElementById('followBtn').classList.add('off');
-      cvDraw(true);
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      var ids = Object.keys(pointers);
+      if (ids.length === 2) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: mapState.zoom };
+        cv.drag = null;
+      } else if (ids.length === 1) {
+        cv.drag = { x: e.clientX, y: e.clientY, lat: mapState.lat, lng: mapState.lng, moved: false };
+      }
+      pauseFollow();
     });
-    canvas.addEventListener('pointerup', function () { cv.drag = null; });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pointers);
+      if (pinch && ids.length >= 2) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch.d > 0) {
+          mapState.zoom = Math.max(5, Math.min(16,
+            pinch.zoom + Math.log2(d / pinch.d)));
+        }
+        pauseFollow(); cvDraw(true); return;
+      }
+      if (!cv.drag) return;
+      var ss = stageScale() || 1;
+      var dx = (e.clientX - cv.drag.x) / ss;
+      var dy = (e.clientY - cv.drag.y) / ss;
+      if (Math.abs(dx) + Math.abs(dy) > 3) cv.drag.moved = true;
+      panTo(dx, dy, cv.drag.lat, cv.drag.lng);
+      pauseFollow(); cvDraw(true);
+    });
+    function endPointer(e) {
+      delete pointers[e.pointerId];
+      if (Object.keys(pointers).length < 2) pinch = null;
+      if (Object.keys(pointers).length === 0) { cv.drag = null; pauseFollow(); }
+    }
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('dblclick', function () { homeZoom(1); });
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
       mapState.zoom = Math.max(5, Math.min(16, mapState.zoom + (e.deltaY < 0 ? 0.6 : -0.6)));
-      cvDraw(true);
+      pauseFollow(); cvDraw(true);
     }, { passive: false });
     cvDraw(true);
   }
