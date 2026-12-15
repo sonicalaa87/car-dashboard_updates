@@ -49,6 +49,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:#fff;border-radius:22px;padding:13px 16px;box-shadow:0 8px 24px rgba(20,24,29,.07);display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;text-align:right}
 .tile small{display:block;font-size:13px;color:#6b7480;font-weight:700}
+.tile .saved{color:#0f766e}
 .tile .ic{width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;flex:none}
 .mapcard{position:relative;border-radius:26px;overflow:hidden;background:#e9efe9;box-shadow:0 14px 34px rgba(20,24,29,.14);min-height:0}
 #homeMapWrap{position:absolute;inset:0}
@@ -125,8 +126,8 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
         </div>
         <div class="card prayer"><div class="h">مواقيت الصلاة</div><div class="ptimes" id="ptimes"></div></div>
         <div class="tiles">
-          <button class="tile" data-act="wa"><span class="ic" style="background:#e8f3ec;color:#1d7a44"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span><span>واتساب<small>رسايل ومكالمات</small></span></button>
-          <button class="tile" data-act="maint"><span class="ic" style="background:#fdf0e0;color:#c46a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span><span>الصيانة<small>حالة عربيتي</small></span></button>
+          <button class="tile navtile" id="navHome"><span class="ic" style="background:#e6f4f1;color:#0f766e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span>البيت<small id="navHomeSub">ملاحة Google Maps</small></span></button>
+          <button class="tile navtile" id="navWork"><span class="ic" style="background:#e8eefc;color:#2456c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span>الشغل<small id="navWorkSub">ملاحة Google Maps</small></span></button>
         </div>
       </div>
       <div class="mapcard">
@@ -179,7 +180,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v11.1</span></div>
+      <div class="srow"><span>النسخة</span><span>v11.3</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -323,6 +324,30 @@ setInterval(function(){if(document.hidden||panelOpen||!window.CarDash||!window.C
   try{var np=window.CarDash.getNowPlaying();if(!np)return;var p=np.split('|');
     if(p[0]&&$('song').textContent!==p[0])$('song').textContent=p[0];
     if(p[1]&&$('artist').textContent!==p[1])$('artist').textContent=p[1]}catch(e){}},4000);
+
+/* ---- Home/Work navigation: Google Maps saved labels, long-press local override ---- */
+function navSaved(key){try{var v=localStorage.getItem('nav_'+key);return v?JSON.parse(v):null}catch(e){return null}}
+function navRefresh(){[['home','navHomeSub'],['work','navWorkSub']].forEach(function(x){
+  var el=$(x[1]);if(!el)return;var sv=navSaved(x[0]);
+  el.textContent=sv?'محفوظ هنا ✓ • دوس للملاحة':'محفوظ في حسابك • دوس للملاحة';
+  el.classList.toggle('saved',!!sv)})}
+function navGo(key,label){var sv=navSaved(key);
+  var dest=sv?(sv.lat+','+sv.lng):label;
+  var url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving';
+  toast('جاري فتح الملاحة إلى '+(key==='home'?'البيت':'الشغل')+'…');
+  setTimeout(function(){location.href=url},350)}
+function navBind(id,key,label){var el=$(id);if(!el)return;var timer=0,long=false;
+  function start(e){long=false;timer=setTimeout(function(){long=true;
+    if(mapState.gpsLat!=null&&mapState.gpsLng!=null){
+      try{localStorage.setItem('nav_'+key,JSON.stringify({lat:mapState.gpsLat,lng:mapState.gpsLng}))}catch(err){}
+      navRefresh();toast('اتحفظ مكان '+(key==='home'?'البيت':'الشغل')+' هنا ✓')}
+    else toast('لسه مفيش موقع GPS — جرّب وانت في المكان')},800)}
+  function cancel(){clearTimeout(timer)}
+  el.addEventListener('touchstart',start,{passive:true});
+  el.addEventListener('touchend',cancel);el.addEventListener('touchcancel',cancel);
+  el.addEventListener('mousedown',start);el.addEventListener('mouseup',cancel);el.addEventListener('mouseleave',cancel);
+  el.addEventListener('click',function(){if(long){long=false;return}navGo(key,label)})}
+navBind('navHome','home','Home');navBind('navWork','work','Work');navRefresh();
 /* ---- panels ---- */
 var mapOpen=false,panelOpen=false;
 function showPanel(id){['mapPanel','maintPanel','setPanel'].forEach(function(p){$(p).classList.toggle('hidden',p!==id)});
