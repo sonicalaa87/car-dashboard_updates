@@ -202,7 +202,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v11.4</span></div>
+      <div class="srow"><span>النسخة</span><span>v11.5</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -361,10 +361,11 @@ setInterval(function(){if(document.hidden||panelOpen||!window.CarDash||!window.C
 function navSaved(key){try{var v=localStorage.getItem('nav_'+key);return v?JSON.parse(v):null}catch(e){return null}}
 function navRefresh(){[['home','navHomeSub'],['work','navWorkSub']].forEach(function(x){
   var el=$(x[1]);if(!el)return;var sv=navSaved(x[0]);
-  el.textContent=sv?'محفوظ هنا ✓ • دوس للملاحة':'محفوظ في حسابك • دوس للملاحة';
+  el.textContent=sv?'محفوظ هنا ✓ • دوس للملاحة':(x[0]==='home'?'محفوظ ✓ • دوس للملاحة':'محفوظ في حسابك • دوس للملاحة');
   el.classList.toggle('saved',!!sv)})}
+var NAV_DEFAULT={home:'30.123991,31.737043'};
 function navGo(key,label){var sv=navSaved(key);
-  var dest=sv?(sv.lat+','+sv.lng):label;
+  var dest=sv?(sv.lat+','+sv.lng):(NAV_DEFAULT[key]||label);
   var url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=driving';
   toast('جاري فتح الملاحة إلى '+(key==='home'?'البيت':'الشغل')+'…');
   setTimeout(function(){location.href=url},350)}
