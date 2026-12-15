@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#dfe3e8}
-body{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;color:#14181d}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;color:#14181d}
 #stage{position:absolute;left:50%;top:50%;width:1024px;height:600px;transform-origin:center;background:#f5f7f9;overflow:hidden}
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0}
@@ -18,7 +18,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;flex:none}
 .clockwrap{display:flex;align-items:baseline;gap:14px}
 #clock{font-size:34px;font-weight:900;line-height:1;direction:ltr}
-#date{font-size:15px;color:#6b7480;font-weight:700}
+#date{font-size:17px;color:#3f4a57;font-weight:700}
 .chip{background:#14181d;color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800}
 .chip.pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{background:#14181d}50%{background:#0f766e}}
@@ -26,48 +26,48 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .col{display:flex;flex-direction:column;gap:8px;min-height:0}
 .card{background:#fff;border-radius:24px;padding:11px 18px;box-shadow:0 8px 24px rgba(20,24,29,.07)}
 .speedcard{display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px}
-#gauge{width:212px;height:175px;flex:none;direction:ltr}
+#gauge{width:200px;height:165px;flex:none;direction:ltr}
 #needle{transition:transform .45s ease;transform-origin:120px 104px}
 #speed{font-size:34px;font-weight:900;line-height:1;direction:ltr}
 #speed.over{color:#dc2626}
 .unit{font-size:14px;color:#0f766e;font-weight:900}
-.name{font-size:15px;font-weight:900;color:#6b7480;animation:nameIn 1.2s ease both}
+.name{font-size:17px;font-weight:900;color:#3f4a57;animation:nameIn 1.2s ease both}
 .trip{flex:1;min-width:0}
-.trip .h{font-size:15px;font-weight:900;color:#0f766e;margin-bottom:6px}
+.trip .h{font-size:17px;font-weight:900;color:#0f766e;margin-bottom:6px}
 .trow{display:flex;justify-content:space-between;align-items:baseline;background:#f0f2f5;border-radius:13px;padding:6px 12px;margin-bottom:6px}
-.trow small{font-size:13px;font-weight:800;color:#6b7480}
-.trow b{font-size:19px;font-weight:900;direction:ltr;white-space:nowrap}
+.trow small{font-size:15px;font-weight:800;color:#3f4a57}
+.trow b{font-size:21px;font-weight:900;direction:ltr;white-space:nowrap}
 .trow b span{font-size:12px;color:#0f766e}
-.tlast{font-size:13px;font-weight:800;color:#6b7480;text-align:center}
+.tlast{font-size:15px;font-weight:800;color:#3f4a57;text-align:center}
 .tlast b{color:#14181d;direction:ltr;display:inline-block}
 @keyframes nameIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .music{display:flex;align-items:center;gap:16px}
 .cover{width:54px;height:54px;border-radius:18px;object-fit:cover;flex:none}
-#song{font-size:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-#artist{font-size:15px;color:#6b7480;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#song{font-size:23px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#artist{font-size:17px;color:#3f4a57;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .controls{margin-inline-start:auto;display:flex;align-items:center;gap:8px;direction:ltr}
 .controls button{font-size:24px;padding:4px;color:#3c434c}
 #play{width:54px;height:54px;border-radius:50%;background:#14181d;color:#fff;font-size:20px}
-.prayer .h{font-size:16px;font-weight:900;color:#6b7480;margin-bottom:9px}
+.prayer .h{font-size:18px;font-weight:900;color:#3f4a57;margin-bottom:9px}
 .ptimes{display:flex;gap:7px}
 .pt{flex:1;background:#f0f2f5;border-radius:16px;padding:6px 2px;text-align:center}
-.pt small{display:block;font-size:14px;font-weight:800;color:#6b7480}
-.pt b{font-size:18px;font-weight:900;direction:ltr}
+.pt small{display:block;font-size:16px;font-weight:800;color:#3f4a57}
+.pt b{font-size:20px;font-weight:900;direction:ltr}
 .pt.next{background:#14181d;color:#fff}
 .pt.next small{color:#ffb340}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;order:2}.music{order:3}.prayer{order:4}.navtile{color:#fff;padding:14px 16px;font-size:25px;border-radius:24px}.navtile small{color:#fff;font-size:14px;font-weight:800;white-space:nowrap}#navHome{background:linear-gradient(135deg,#0f766e,#14b8a6)}#navWork{background:linear-gradient(135deg,#2456c4,#3b82f6)}.navtile .ic{background:rgba(255,255,255,.22)!important;color:#fff!important;width:46px;height:46px;border-radius:16px}
 .tile{background:#fff;border-radius:22px;padding:10px 14px;box-shadow:0 8px 24px rgba(20,24,29,.07);display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;text-align:right}
-.tile small{display:block;font-size:13px;color:#6b7480;font-weight:700}
-.tile .saved{color:#0f766e}
+.tile small{display:block;font-size:13px;color:#3f4a57;font-weight:700}
+.tile .saved{color:#0f766e}.navtile .saved{color:#fff}
 .tile .ic{width:38px;height:38px;border-radius:14px;align-items:center;justify-content:center;flex:none}
 .mapcard{position:relative;border-radius:26px;overflow:hidden;background:#e9efe9;box-shadow:0 14px 34px rgba(20,24,29,.14);min-height:0}
 #homeMapWrap{position:absolute;inset:0}
-#homeMapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#6b7480}
+#homeMapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#3f4a57}
 .homemap-ctrl{position:absolute;top:64px;left:14px;z-index:6;display:flex;flex-direction:column;gap:9px}
 .homemap-ctrl button{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(20,24,29,.2);font-size:26px;font-weight:900;color:#14181d}
 .homemap-ctrl button.followbtn{font-size:15px;color:#0f766e}
 .homemap-ctrl button.paused{background:#0f766e;color:#fff}
-.maphint{position:absolute;top:14px;inset-inline-end:14px;z-index:5;background:rgba(20,24,29,.72);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:800;pointer-events:none}
+.maphint{position:absolute;top:14px;inset-inline-end:14px;z-index:5;background:rgba(20,24,29,.82);color:#fff;border-radius:999px;padding:7px 16px;font-size:16px;font-weight:800;pointer-events:none}
 .mapopen{position:absolute;top:14px;inset-inline-start:14px;z-index:5;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(20,24,29,.16)}
 .carscene{position:absolute;bottom:14px;inset-inline-end:14px;width:132px;height:196px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#334155,#1e293b);border:3px solid rgba(255,255,255,.9);box-shadow:0 18px 38px rgba(20,24,29,.35);z-index:5}
 #sky{position:absolute;inset:0;pointer-events:none}
@@ -84,23 +84,23 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .door.open-r{opacity:1;transform:translateX(26px) rotate(14deg)}
 #trunk{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(20,24,29,.9);color:#ffb340;font-weight:900;font-size:12px;border-radius:999px;padding:3px 12px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
 #trunk.open{opacity:1}
-.credit{position:absolute;bottom:12px;inset-inline-start:16px;z-index:5;font-size:13px;font-weight:800;color:#475569;background:rgba(255,255,255,.85);border-radius:999px;padding:4px 14px}
+.credit{position:absolute;bottom:12px;inset-inline-start:16px;z-index:5;font-size:14px;font-weight:800;color:#475569;background:rgba(255,255,255,.85);border-radius:999px;padding:4px 14px}
 .attr{position:absolute;bottom:40px;inset-inline-start:16px;z-index:5;font-size:11px;color:#64748b;direction:ltr;background:rgba(255,255,255,.7);border-radius:8px;padding:2px 8px}
 .dock{height:76px;background:#fff;border-top:1px solid #e6eaef;display:flex;align-items:center;justify-content:space-around;padding:0 36px;flex:none}
-.dock button{font-size:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;color:#3c434c}
+.dock button{font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;color:#3c434c}
 .dock button.on{color:#0f766e}
 .appsgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .appbtn{background:#fff;border-radius:22px;padding:18px 8px 14px;box-shadow:0 6px 18px rgba(20,24,29,.06);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px;font-weight:900;color:#14181d}
 .appbtn .ava{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
 .appbtn small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.appsmsg{text-align:center;font-size:19px;font-weight:800;color:#6b7480;padding:40px}
+.appsmsg{text-align:center;font-size:19px;font-weight:800;color:#3f4a57;padding:40px}
 /* ===== panels (light) ===== */
 .panel{position:absolute;inset:0;z-index:20;background:#f5f7f9;display:flex;flex-direction:column}
 .phead{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
 .phead h2{font-size:25px;font-weight:900}
 .close{font-size:19px;background:#14181d;color:#fff;border-radius:12px;padding:7px 20px;font-weight:900}
 #mapWrap{position:relative;flex:1;overflow:hidden;background:#e9efe9;margin:0 16px 16px;border-radius:24px}
-#mapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#6b7480;text-align:center;padding:30px}
+#mapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#3f4a57;text-align:center;padding:30px}
 .map-ctrl{position:absolute;left:16px;top:16px;z-index:6;display:flex;flex-direction:column;gap:10px}
 .map-ctrl button{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(20,24,29,.18);font-size:25px;font-weight:900}
 .map-ctrl button.off{opacity:.45}
@@ -110,8 +110,8 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .scroll{flex:1;overflow-y:auto;padding:6px 24px 20px}
 .mrow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px;margin-bottom:11px;box-shadow:0 6px 18px rgba(20,24,29,.06)}
 .mrow.over{outline:2px solid #dc2626}.mrow.soon{outline:2px solid #f59e0b}
-.mmain{flex:1}.mname{font-size:20px;font-weight:900}.mname small{font-size:14px;color:#6b7480}
-.msub{font-size:15px;color:#6b7480;font-weight:700;margin-top:3px}
+.mmain{flex:1}.mname{font-size:20px;font-weight:900}.mname small{font-size:14px;color:#3f4a57}
+.msub{font-size:15px;color:#3f4a57;font-weight:700;margin-top:3px}
 .mbtn{background:#e6f4f1;color:#0f766e;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:900}
 .odo{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px;margin-bottom:14px;font-size:19px;font-weight:900;box-shadow:0 6px 18px rgba(20,24,29,.06)}
 .odo input{width:170px;font-size:19px;font-weight:900;padding:8px 12px;border-radius:12px;border:1px solid #d7dde4;background:#f5f7f9;color:#14181d;direction:ltr;text-align:center}
@@ -141,7 +141,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
             <path id="garc" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
             <g id="needle"><polygon points="120,96 196,104 120,112" fill="#dc2626"/><circle cx="120" cy="104" r="11" fill="#14181d"/><circle cx="120" cy="104" r="4.5" fill="#fff"/></g>
             <image id="gcar" x="98" y="122" width="44" height="52" preserveAspectRatio="xMidYMid slice" opacity="0.95"/>
-            <text x="120" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#6b7480">km/h</text>
+            <text x="120" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#3f4a57">km/h</text>
           </svg>
           <div class="trip">
             <div style="text-align:center;margin-bottom:4px"><span id="speed">0</span> <span class="unit">كم/س</span><div class="name">علاء الغرباوي</div></div>
@@ -780,10 +780,13 @@ setTimeout(playDua,1200);
       var wrap = cv.canvas.parentElement;
       var W = wrap.clientWidth, H = wrap.clientHeight;
       if (!W || !H) return;
-      if (cv.canvas.width !== W || cv.canvas.height !== H) {
-        cv.canvas.width = W; cv.canvas.height = H;
+      var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+      if (cv.canvas.width !== bw || cv.canvas.height !== bh) {
+        cv.canvas.width = bw; cv.canvas.height = bh;
       }
       var ctx = cv.ctx;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#e9efe9'; ctx.fillRect(0, 0, W, H);
       var zoom = Math.max(5, Math.min(16, mapState.zoom));
       var z = Math.max(5, Math.min(14, Math.round(zoom)));
