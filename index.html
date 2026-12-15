@@ -22,35 +22,44 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
 .chip{background:#14181d;color:#fff;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800}
 .chip.pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{background:#14181d}50%{background:#0f766e}}
-.main{flex:1;display:grid;grid-template-columns:398px 1fr;gap:16px;padding:2px 20px 12px;min-height:0}
-.col{display:flex;flex-direction:column;gap:12px;min-height:0}
-.card{background:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 8px 24px rgba(20,24,29,.07)}
-.speedcard{display:flex;align-items:center;gap:18px;padding:10px 20px}
-#ring{width:104px;height:104px;flex:none}
-#speed{font-size:66px;font-weight:900;line-height:1;direction:ltr;display:inline-block}
+.main{flex:1;display:grid;grid-template-columns:438px 1fr;gap:14px;padding:2px 18px 10px;min-height:0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.card{background:#fff;border-radius:24px;padding:11px 18px;box-shadow:0 8px 24px rgba(20,24,29,.07)}
+.speedcard{display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px}
+#gauge{width:212px;height:175px;flex:none;direction:ltr}
+#needle{transition:transform .45s ease;transform-origin:120px 104px}
+#speed{font-size:34px;font-weight:900;line-height:1;direction:ltr}
 #speed.over{color:#dc2626}
-.unit{font-size:16px;color:#0f766e;font-weight:900}
-.name{font-size:17px;font-weight:900;color:#6b7480;margin-top:2px;animation:nameIn 1.2s ease both}
+.unit{font-size:14px;color:#0f766e;font-weight:900}
+.name{font-size:15px;font-weight:900;color:#6b7480;animation:nameIn 1.2s ease both}
+.trip{flex:1;min-width:0}
+.trip .h{font-size:15px;font-weight:900;color:#0f766e;margin-bottom:6px}
+.trow{display:flex;justify-content:space-between;align-items:baseline;background:#f0f2f5;border-radius:13px;padding:6px 12px;margin-bottom:6px}
+.trow small{font-size:13px;font-weight:800;color:#6b7480}
+.trow b{font-size:19px;font-weight:900;direction:ltr;white-space:nowrap}
+.trow b span{font-size:12px;color:#0f766e}
+.tlast{font-size:13px;font-weight:800;color:#6b7480;text-align:center}
+.tlast b{color:#14181d;direction:ltr;display:inline-block}
 @keyframes nameIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .music{display:flex;align-items:center;gap:16px}
-.cover{width:76px;height:76px;border-radius:18px;object-fit:cover;flex:none}
-#song{font-size:23px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.cover{width:54px;height:54px;border-radius:18px;object-fit:cover;flex:none}
+#song{font-size:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 #artist{font-size:15px;color:#6b7480;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .controls{margin-inline-start:auto;display:flex;align-items:center;gap:8px;direction:ltr}
 .controls button{font-size:24px;padding:4px;color:#3c434c}
 #play{width:54px;height:54px;border-radius:50%;background:#14181d;color:#fff;font-size:20px}
 .prayer .h{font-size:16px;font-weight:900;color:#6b7480;margin-bottom:9px}
 .ptimes{display:flex;gap:7px}
-.pt{flex:1;background:#f0f2f5;border-radius:16px;padding:9px 2px;text-align:center}
+.pt{flex:1;background:#f0f2f5;border-radius:16px;padding:6px 2px;text-align:center}
 .pt small{display:block;font-size:14px;font-weight:800;color:#6b7480}
 .pt b{font-size:18px;font-weight:900;direction:ltr}
 .pt.next{background:#14181d;color:#fff}
 .pt.next small{color:#ffb340}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:#fff;border-radius:22px;padding:13px 16px;box-shadow:0 8px 24px rgba(20,24,29,.07);display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;text-align:right}
+.tile{background:#fff;border-radius:22px;padding:10px 14px;box-shadow:0 8px 24px rgba(20,24,29,.07);display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;text-align:right}
 .tile small{display:block;font-size:13px;color:#6b7480;font-weight:700}
 .tile .saved{color:#0f766e}
-.tile .ic{width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;flex:none}
+.tile .ic{width:38px;height:38px;border-radius:14px;align-items:center;justify-content:center;flex:none}
 .mapcard{position:relative;border-radius:26px;overflow:hidden;background:#e9efe9;box-shadow:0 14px 34px rgba(20,24,29,.14);min-height:0}
 #homeMapWrap{position:absolute;inset:0}
 #homeMapMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#6b7480}
@@ -115,9 +124,22 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
     <div class="main">
       <div class="col">
         <div class="card speedcard">
-          <svg id="ring" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#e6eaef" stroke-width="9"/><circle id="ringArc" cx="52" cy="52" r="45" fill="none" stroke="#0f766e" stroke-width="9" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" transform="rotate(-90 52 52)"/></svg>
-          <div><div><span id="speed">0</span> <span class="unit">كم/س</span></div>
-          <div class="name">علاء الغرباوي</div></div>
+          <svg id="gauge" viewBox="0 0 240 198">
+            <circle cx="120" cy="104" r="92" fill="#fbfcfd" stroke="#e6eaef" stroke-width="2"/>
+            <g id="gticks"></g>
+            <path id="gred" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+            <path id="garc" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+            <g id="needle"><polygon points="120,96 196,104 120,112" fill="#dc2626"/><circle cx="120" cy="104" r="11" fill="#14181d"/><circle cx="120" cy="104" r="4.5" fill="#fff"/></g>
+            <image id="gcar" x="98" y="122" width="44" height="52" preserveAspectRatio="xMidYMid slice" opacity="0.95"/>
+            <text x="120" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#6b7480">km/h</text>
+          </svg>
+          <div class="trip">
+            <div style="text-align:center;margin-bottom:4px"><span id="speed">0</span> <span class="unit">كم/س</span><div class="name">علاء الغرباوي</div></div>
+            <div class="h">ملخص الرحلة</div>
+            <div class="trow"><small>المسافة</small><b><span id="tripDist">0.0</span> <span>كم</span></b></div>
+            <div class="trow"><small>مدة القيادة</small><b id="tripDur">0 د</b></div>
+            <div class="tlast" id="tripLast">آخر رحلة: —</div>
+          </div>
         </div>
         <div class="card music">
           <img class="cover" src="data:image/webp;base64,UklGRhoNAABXRUJQVlA4IA4NAADQRwCdASrwAPAAPp1Kn0ylpCKtpJIJybATiWVu4EaqBaEwVlvsAC8vhYI/UF/men36RudX9D3RI+r//ZOmr9XX/ATDvI/4V+AQ/Chf+FiTfmhwP/4HGuPiacDwVH0ayI6BS8FTOA5rSBqeRv2UQ1S7OZI9Mh0/pcZ0hJsfmPHHTUpMnhrpw3FiTcnlxgHmh4jZ0Oqfy22KwLmpSImw3FFvbi4abP1Nq8ZxTSilAcKMfb2OinGscPAS2iJDzjiOY8Hs+esOvbtn9MSGs6RJeDHDJlC6xms2nodU/QwIFrcW5+Jr/5EHW5eCfNss+VzqpJgD2k5wLjl+ZyfBirDo7gqT/JNHEMXW5psoZwgw3lUXgu2qbbrlYG/ypPb5jRgivltsLyfN3LRqofr6Z1p0mYLGiykGDRNQP1TEVdvBa+Qcl6Up6+b2lJ53fBHjNlyHOIgLKCQoR743ogc4eTjgi8JBN1F4OZJZkmsWTMhBUFv6IlX07Ji5IpVZDYPfLIPdEG/G8+SIF9EHlutOGjySnVs+MtfiZqj2N5WlXZo0YPTrQu1kEZjbzXYzUATAxPS24LReg74fqLqMQ5vH87O0PZb/nwvuJnqgBvu83s0iSumSSF1fRg6QXWna+hnzpZweGDQ9l9+Czgxx+vyEiFmL4l3SvtuNErgt4vRTTts17P1DNN2fBzRN2BABSb/fSEpaUv9295pI7jsSzPUAnoFwF1uyNyjp/C9KvyOWFRlfko+/EO9/ri+w4CVqG4yRSu/y3DXdY6ts3RpAAP76d0Ca6dPczpmIwBLLA55StzJaLce3/NViSF9RXTuRrtgOBKfLgcDpPVopo5vgDhbc8VeR5cj3Q6n9Ty2g9KeiCPHobshy61liOpNQogZzDomR6gwGRvLL2qdpC0hxhUdiEX03WfTENANVwtjJv0GbKpGBqwCpzNyxmPu+OvAJNkZrEjbYu6lfiK96I2JtDKdHkFavxaxoENs32/NbGIYnbzSrykgZTRjI3JKixKW9QmOzzjHwJWd0il0feKOM8vrH5i9CnqlkMjmDkyg7MHo6e2jd/K2LdeHxmhMsNJ/JU8KRr/Dymuep/N19l+RVme/PbbLvw+njwtbQWzxeSdZk0UxyggTk2+Y6lMheW2nAdWI7FS9KtDJGPqYjC+c06Xdez3l1j27nz3egYE1GpF0Dqhajn1E7bQgz9RIS8M6n/tfkKA9dAX6tfhjWAmNOhjLE4rQ4YV7QixyMX6QjjIGWN0C3UYp3md2vXiRFH3f2454UZc2mmY0T0t5H3jm4SK6f5OrKNaV73fyG88/bwuGwuFr3iIoCYj1LtfIq8bt5LheG56uf+FyR2AsKs/GbeJ3JSgYKmmo/J993s7nnKkXuyPLikp8TNmFpbJ04dbkKcaSvqWY+wy6yfb/YvZ0qgwspiQ/ZRYN2t/dAKKc01nG3CBoNv869ubRPbhSZHXS1TOr0n4TLmBAc0CD5pN0VRMCRKEYkMwAB7AgzWSC8wd9F00r5j8g1BLFLRC73i/vOrp9BdGiZM8iCFKiyFwIpXdcqZNFtim3M992RiArsYy9FzNQSoXvpDZXH0i1MJgpbtoHvBb87hmJa85bRGKF6leSQJWnunWuK8k9Z9Oz3elkrgGfK9r+8EBrMOr685BvqRWM8dVAnPlQqZcS+ldegpnk/GWdUNukpYUY7FY/UknC0Xfs/nPO78DlXrxq70/EmU5uRJtVpLM8HC80wujNHGCQxCBx0GgsCfrWZ/UC+ZQfZdCFopHYi7+E3kGJFk1amH5SpVO3I3zKvWEYgqiflXSHQCs3+esNZadLwfq19RQZll2JUNDB/neUpheksvFndbru8suVaE2JMYNg1bZPqRbrDrT6wyUufMtpVq9y46NG9E8VnlBvAeDUgP6r+JCMgA7/oqU1QsOToPwyJTb41drtWceKu1iLlsKihifEulO3olpmqXLhMSm2fztqobTNfwBp+qYWdEcxJm/OSKrAh6m2ftS7GwuVTMTJKv9LQ1KjACWRi+KFXe+Sk+UiGnzUvTeS+um9CKOSC8w5YhsAkmX4lv3e57Jt/Bn8NmO+0haQZXb7v37f1FuiJiE51b2Uz9WOykSm8/wW2m1iEE/Dkxcw4i8CTmrgh2h60maNmwy3eJ2eWim35UC3r7JNpd/Lmho8TCo/OvaTkQi1mNkrTDdKXRipDXksay8wXvkBIv3BYTzizxe7P/EDi8JkGOP9akO6pwtovrDpdeCNIwqhMk8O1ZcLhVsJrJK6vbSockl9+ZKefy2S9+xaOAjzmz1cUQGPKP2m1q9L8VAIUb4Dk6Q+cclLFMqVRW06nlGlhUzWf8f8+0f3fvU763EkJxFgbvA7b1tVlTZN1nTiFMxlRvSCfHzgwLx90nG/wVu4f06hWh1cjprfWMf6J1OhUYFxqgin+R6Kil4XcE6fU+SjasyWsq30kArM6i6yhTVwp7gF6oluk4tkqeNFok/PFV0pjANRJYbgfNCsTfKeti15vOLNRoJx4rAU3CQVygR2MlnP+v56wh5gT2fOwomSOwn7viVzqFW1D/zHrj098k8MVbz9E+rq07OPe3cM+CKnk//ukKRkYxGsKZjMbpc984Ts+7sz4Io13lLEKex6y9O3oaJZJDRxC4FJb6c9D6k2jec6ZynhLx7wZyisLeUK2kmJeXI1TPdoRFG72owasRz/hcdGO2FBd8MozyMABr0YvfKLTdzojEjd/ioJP2I7GAawSWaJj9Pi/CgUigL2Uy97hG5eXj8dvzjdIx8MskxPbogrXp4vTum4LpajNiTxWPjji+xacLtmACuFYpnENsoEre0WSxCnLf1HdJxEUrMSSdMoWCeay19JvFW9AX2ruZfeUBTK2hrHmSZt3pb1PwReXFqEoVBOwAh2QbJBp8pvVZAh/LKQdDV/LrXHXdbJTtNuZSSAX24xdTZfGtgKGuBHU+RkB0IvLCJmPJ+0nPZh8AYgWc2McBvLNnQ7ZkqO2BFn7JBC44tQk/ObqC2DZhGoFF1sNv68rogHwKwMjiDsEOaH6LzzmdP8WP2qRkV4HGCLWlMA95oNN7FfdQERHIZYcYyb7HzzkLbJX6TpEA65PQOvF31+viYHMcsswGO2abqCVL6HuYRY26jgV9r+PO5EIVQsKrVpQJC8RxyTjZI5a7w55D+v7iMieciyRL3+ybihCJyekiv69AuG8m/SZ4hmZ3eBJMMNB817kQNu5cZyB1VZKL4bHJN7jxKicp4FYn7ZzI32gU77qzq4HTIbX8D5s5HXca5smQhv3MdU8EJ7VfuLpi7zFZmmzUvKOR2u8Kp41iJMnnZaTtQUwPgzbaXj3+Iebp0Xq+w5vqm5ofrNXVB10kF865xta+CLqqRM+scBwjI3Bga9lsErjv+tpQQPM+wj9TPj23nRkCkAbqgGaEwunEqsXbJ+qwWlYplpM6/r1Xxf/LDa8UPw7/sJVlq4+TYENQOncjRsjlS9mXb2mX/znK9ri6KuEL3PmyjUBOknvSZQC+iB1gzEpu7DsIXwJjAD/uLU4RBlVK2fFylSxRF7U/6uCLVJ15rFcQIAdVxrXSpZjf7KCcALsi23AyUmux4woQ9uASSR7W7MZ4N3hEAmFrZy03oC8Oke36jimzLFvoflohHbeogWCGk1R76PrhcBWwup8jQ5iH4v7rI1YHHBe7RVnDiafVVxsU2ge0NfPJb97P8IcAjaauuwpilWqAvGELa23aFBgi2Pv4fhEqwWqOd6GeIzGihMYkB2/xQOU9LZDiut20sL2lpqagdLVkg6hHYzu+EVdiTu7hKESH5YJhgOZEhIVhZZZZfhUV+Req2w4mDaDIOhr7NwzuPo7x5sTUidREvHMbVSy/DuxnaNjWLZUdPEOlKc8/RhovrkeNnWBxMs0kKgYLOmoIFVOr7W2pTW4SvR+SylCPGKhSvKc+Yujgqm/k32lzhSQd5fseDJYtvviEBgwn96UQU0eYkcusb7p8beTsUK98YMeAXSVFiCgCIMBihUkZ3m4NVWBJWQcPsL/MORsxGlodrNxk75c2R4R0hjVZZloZNfhw/A/fO149q5YmWphHiNwVIDNph+jnxWiAg+EWZf/KrGxsa7Kq7SonPS8aIGTuEeDJzemtPqhQyZ9PkMTzkk1pDDtkbt1+9NNRAPgEs6vKq8tVCK6zWqNkTtsnGLcSmiNqCg+llPEInLe8ESKCw3knNZ2cJRC36YKNWPkoUie0bTDCit+mYmCSUSaHaNvpF2/zEFZBG6/resqhps+FcnQRJJ3zZ9vG67YEnBnuAzmbWz2PhEGBEuTTm2dQEGI8Ds1TmTk3rv3+vheMzYK31HpMttejN22CUuqlc5T6MtLAEPmrQd6sm1UHt3IW/4cCw4A/09WMlxBmfciRTJqOu2NY9jpKzi+WDiVKztgGIoc0uUdoLgn7xqlbqpxQGuJ84IryZ30hK+AAAA=" alt="">
@@ -180,7 +202,7 @@ button{font-family:inherit;cursor:pointer;color:#14181d;background:none;border:0
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v11.3</span></div>
+      <div class="srow"><span>النسخة</span><span>v11.4</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -268,12 +290,22 @@ function tick(force){var now=cairoNow(),mins=now.getHours()*60+now.getMinutes();
 tick(true);setInterval(tick,1000);
 /* ---- speed / GPS ---- */
 var speed=0,lastBearing=-1,lean=0,nativeActive=false;
+/* analog gauge 0-220, light premium */
+function gPt(kmh,r){var a=(150+Math.min(kmh,220)/220*240)*Math.PI/180;return[120+r*Math.cos(a),104+r*Math.sin(a)]}
+function gArc(a,b,r){var p1=gPt(a,r),p2=gPt(b,r);return'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+r+' '+r+' 0 '+(b-a>165?1:0)+' 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
+(function(){var g=$('gticks'),h='';
+  for(var v=0;v<=220;v+=10){var major=v%20===0,p1=gPt(v,major?76:81),p2=gPt(v,88);
+    h+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+(v>120?'#dc2626':'#9aa4b0')+'" stroke-width="'+(major?3:1.6)+'"/>';
+    if(major){var t=gPt(v,63);h+='<text x="'+t[0].toFixed(1)+'" y="'+(t[1]+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="900" fill="'+(v>120?'#dc2626':'#3c434c')+'">'+v+'</text>'}}
+  g.innerHTML=h;$('gred').setAttribute('d',gArc(120,220,88));
+  try{$('gcar').setAttribute('href',$('car').src)}catch(e){}})();
 function setSpeed(kmh){kmh=Math.max(0,Math.round(kmh));
   if(kmh===speed&&speed!==0)return;speed=kmh;
   var el=$('speed');el.textContent=kmh;el.classList.toggle('over',kmh>120);
   $('mapSpeedVal').textContent=kmh;
-  var arc=$('ringArc');arc.style.strokeDashoffset=String(283*(1-Math.min(kmh,160)/160));
-  arc.style.stroke=kmh>120?'#dc2626':'#0f766e';
+  var ga=$('garc');ga.setAttribute('d',kmh>0?gArc(0,Math.min(kmh,220),88):'M0 0');
+  ga.style.stroke=kmh>120?'#dc2626':'#0f766e';
+  $('needle').style.transform='rotate('+(150+Math.min(kmh,220)/220*240)+'deg)';
   var dur=kmh>3?Math.max(0.16,2.4-kmh/60).toFixed(2)+'s':'';
   ['lane1','lane2'].forEach(function(id){var l=$(id);
     l.style.animationPlayState=kmh>3?'running':'paused';
@@ -302,7 +334,7 @@ if(navigator.geolocation){var lastFix=null;
     mapState.gpsLat=c.latitude;mapState.gpsLng=c.longitude;
     if(c.heading!=null&&!isNaN(c.heading))mapState.bearing=c.heading;
     if(mapState.follow){mapState.lat=c.latitude;mapState.lng=c.longitude}
-    if(!panelOpen||mapOpen)cvDraw();
+    if(!panelOpen||mapOpen)cvDraw();accumulateKm(c.latitude,c.longitude,c.accuracy);
   },function(){},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 /* tap car: doors + trunk */
 $('car').addEventListener('click',function(){
@@ -374,6 +406,26 @@ $('dimBtn').addEventListener('click',function(){$('dim').classList.toggle('hidde
 $('sysBtn').addEventListener('click',function(){
   if(window.CarDash&&window.CarDash.openSettings){try{window.CarDash.openSettings();return}catch(e){}}
   toast('إعدادات الشاشة من زرار الشاشة نفسها')});
+/* ---- trip summary: GPS distance + duration, last trip persisted ---- */
+var trip={start:0,last:0,dist:0,lastTrip:null};
+try{var st=JSON.parse(localStorage.getItem('tripV1')||'null');if(st)trip=st}catch(e){}
+function saveTrip(){try{localStorage.setItem('tripV1',JSON.stringify(trip))}catch(e){}}
+function fmtDur(ms){var m=Math.max(0,Math.round(ms/60000));
+  if(m<60)return m+' د';var h=Math.floor(m/60);return h+' س '+(m%60)+' د'}
+function renderTrip(){var d=$('tripDist');if(!d)return;
+  d.textContent=trip.dist.toFixed(1);
+  $('tripDur').textContent=trip.start?fmtDur((trip.last||Date.now())-trip.start):'0 د';
+  $('tripLast').innerHTML=trip.lastTrip?
+    'آخر رحلة: <b>'+trip.lastTrip.dist.toFixed(1)+' كم</b> • <b>'+fmtDur(trip.lastTrip.dur)+'</b>':'آخر رحلة: —'}
+function tripGapCheck(now){if(trip.start&&trip.last&&now-trip.last>1800000){
+  if(trip.dist>0.1)trip.lastTrip={dist:trip.dist,dur:trip.last-trip.start,end:trip.last};
+  trip.start=0;trip.last=0;trip.dist=0;saveTrip();renderTrip()}}
+function tripAdd(km){var now=Date.now();tripGapCheck(now);
+  if(!trip.start){trip.start=now;trip.dist=0}
+  trip.dist+=km;trip.last=now;saveTrip();renderTrip()}
+tripGapCheck(Date.now());renderTrip();
+setInterval(function(){tripGapCheck(Date.now());
+  if(trip.start&&Date.now()-trip.last<1800000)renderTrip()},30000);
 /* ---- maintenance (same storage as before: maintV1 + totalGpsKm) ---- */
 var MAINT=[
  {id:'oil',name:'زيت المحرك والفلتر',km:7500,months:6,note:'10W-40 نصف تخليقي'},
@@ -398,7 +450,7 @@ function accumulateKm(lat,lng,acc){if(!lat||!lng||acc==null||acc<0||acc>=50)retu
   if(lastKmFix){var R=6371,dLa=(lat-lastKmFix.lat)*Math.PI/180,dLo=(lng-lastKmFix.lng)*Math.PI/180;
     var s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lastKmFix.lat*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
     var d=2*R*Math.asin(Math.sqrt(s));
-    if(d>0.005&&d<2){totalGpsKm+=d;try{localStorage.setItem('totalGpsKm',String(totalGpsKm))}catch(e){}}}
+    if(d>0.005&&d<2){totalGpsKm+=d;tripAdd(d);try{localStorage.setItem('totalGpsKm',String(totalGpsKm))}catch(e){}}}
   lastKmFix={lat:lat,lng:lng}}
 function itemStatus(it){var st=maint.items[it.id]||{},odo=currentOdo(),remKm=null,remDays=null;
   if(it.km&&st.lastKm!=null&&odo!=null)remKm=st.lastKm+it.km-odo;
