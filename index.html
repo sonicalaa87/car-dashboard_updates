@@ -2336,6 +2336,8 @@
   });
   // Car reacts to driving speed: lean, shake, glow, speed lines.
   setInterval(function () {
+    var home = document.getElementById('homeSimple');
+    if (home && home.classList.contains('hidden')) return;
     var img = document.getElementById('tsCar');
     if (!img) return;
     var v = parseInt(document.getElementById('speedVal').textContent, 10) || 0;
@@ -2359,7 +2361,7 @@
         lane.style.animationPlayState = 'paused';
       }
     });
-  }, 160);
+  }, 250);
 
   // ---- Offline place search + voice search + road speed limit ----
   var placesIndex = null, placesLoading = false, searchMarker = null;
@@ -3889,6 +3891,8 @@
   (function () {
     var lastBearing = -1, lean = 0;
     setInterval(function () {
+      var home = document.getElementById('homeSimple');
+      if (home && home.classList.contains('hidden')) return;
       var img = document.getElementById('tsCar');
       var v = parseInt((document.getElementById('speedVal') || {}).textContent, 10) || 0;
       // 1) lean into turns from GPS bearing change
@@ -3945,7 +3949,7 @@
         var chip = document.getElementById('hsPnext');
         if (chip) chip.classList.toggle('pulse', soon);
       } catch (e) {}
-    }, 700);
+    }, 1200);
     // 4) real Cairo rain
     function checkRain() {
       fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.24&current=precipitation,weather_code')
@@ -3995,7 +3999,11 @@
       frame.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=16&output=embed';
     }
     var btn = document.getElementById('mapBtn');
-    if (btn) btn.addEventListener('click', function () { setTimeout(loadGmap, 60); });
+    if (btn) btn.addEventListener('click', function () {
+      var card = document.getElementById('mapCard');
+      if (card && card.classList.contains('hidden')) { frame.src = 'about:blank'; lastKey=''; }
+      else setTimeout(loadGmap, 60);
+    });
     // keep centred on the car while the map is open
     setInterval(function () {
       var card = document.getElementById('mapCard');
