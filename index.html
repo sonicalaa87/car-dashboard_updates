@@ -522,7 +522,7 @@ body[data-theme="light"] #dua p{color:#14181d}
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v13.4</span></div>
+      <div class="srow"><span>النسخة</span><span>v13.5</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -1054,7 +1054,11 @@ setTimeout(playDua,1200);
             else if (cur) cur.push([x, y]);
           }
         }
-        feats.push({ type: type, props: props, paths: paths, extent: extent });
+        var bb=[1e9,1e9,-1e9,-1e9];
+        paths.forEach(function(pts){pts.forEach(function(pt){
+          if(pt[0]<bb[0])bb[0]=pt[0]; if(pt[1]<bb[1])bb[1]=pt[1];
+          if(pt[0]>bb[2])bb[2]=pt[0]; if(pt[1]>bb[3])bb[3]=pt[1];});});
+        feats.push({ type: type, props: props, paths: paths, extent: extent, bbox: bb });
       });
       layers[name] = feats;
     });
@@ -1080,10 +1084,13 @@ setTimeout(playDua,1200);
     var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * 256;
     return [x, y];
   }
-  var CV_ROAD = { motorway: ['#f59e0b', 7], trunk: ['#fbbf24', 6.5],
-    primary: ['#e2e8f0', 5], secondary: ['#cbd5e1', 4.4], tertiary: ['#7d8aa0', 3.6],
-    residential: ['#2e3a4f', 2.7], living_street: ['#2a3549', 2.4],
-    service: ['#242f42', 2], unclassified: ['#2e3a4f', 2.7], track: ['#202a3c', 1.7] };
+  /* v13.5 realistic offline map: Google-dark style palette */
+  var CV_ROAD = { motorway: ['#f2994a', 8], trunk: ['#eda33c', 7],
+    primary: ['#e8d096', 5.6], secondary: ['#dde3ea', 5], tertiary: ['#b3becb', 4.2],
+    residential: ['#64758c', 3.0], living_street: ['#55657a', 3],
+    service: ['#49586c', 2.4], unclassified: ['#64758c', 3.0], track: ['#425064', 1.8],
+    pedestrian: ['#6b7a8e', 2.2], footway: ['#4d5c70', 1.4], path: ['#46566a', 1.3],
+    steps: ['#4d5c70', 1.3], cycleway: ['#3f6b5c', 1.6] };
   var cvLastDraw = 0;
   function cvDraw(force) {
     if (!cv.on || !cv.ctx || document.hidden) return;
@@ -1104,7 +1111,7 @@ setTimeout(playDua,1200);
       }
       var ctx = cv.ctx;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#101722'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#283446'; ctx.fillRect(0, 0, W, H);
       var zoom = Math.max(5, Math.min(16, mapState.zoom));
       var z = Math.max(5, Math.min(14, Math.round(zoom)));
       var scale = Math.pow(2, zoom - z);
@@ -1132,44 +1139,104 @@ setTimeout(playDua,1200);
           if (feat.type === 3) ctx.closePath();
         });
       }
+      function featPxBox(f, tx, ty) {
+        if (!f.bbox) return null;
+        var k = 256 / f.extent;
+        return [ox + (tx * 256 + f.bbox[0] * k) * scale, oy + (ty * 256 + f.bbox[1] * k) * scale,
+                ox + (tx * 256 + f.bbox[2] * k) * scale, oy + (ty * 256 + f.bbox[3] * k) * scale];
+      }
       function drawLayer(name, styleFn) {
         tiles.forEach(function (t) {
-          (t.data[name] || []).forEach(function (f) { styleFn(f, t.tx, t.ty); });
+          (t.data[name] || []).forEach(function (f) {
+            var b = featPxBox(f, t.tx, t.ty);
+            if (b && (b[2] < -130 || b[0] > W + 130 || b[3] < -130 || b[1] > H + 130)) return;
+            styleFn(f, t.tx, t.ty);
+          });
         });
       }
       drawLayer('earth', function (f, tx, ty) {
-        ctx.fillStyle = '#131b29'; path(f, tx, ty); ctx.fill();
+        if (f.type !== 3) return;
+        ctx.fillStyle = '#2d3a4c'; path(f, tx, ty); ctx.fill();
       });
       drawLayer('landuse', function (f, tx, ty) {
         var kind = f.props.kind || '';
-        ctx.fillStyle = /park|grass|forest|wood|meadow/.test(kind) ? '#14332b' :
-          /university|school|hospital/.test(kind) ? '#232038' : '#1a2436';
+        ctx.fillStyle =
+          /park|garden|grass|forest|wood|meadow|village_green|recreation|cemetery|golf/.test(kind) ? '#1e3d2f' :
+          /pitch|playground/.test(kind) ? '#24503a' :
+          /university|school|college|hospital/.test(kind) ? '#343150' :
+          /industrial|commercial|retail/.test(kind) ? '#2e3442' :
+          /pedestrian|platform|parking/.test(kind) ? '#39465a' :
+          /residential|other/.test(kind) ? '#323f52' : '#2f3b4d';
         path(f, tx, ty); ctx.fill();
       });
       drawLayer('water', function (f, tx, ty) {
-        ctx.fillStyle = '#0e3a5c'; ctx.strokeStyle = '#1d6fa8'; ctx.lineWidth = 2;
-        path(f, tx, ty); if (f.type === 3) ctx.fill(); else ctx.stroke();
+        if (f.type === 3) {
+          ctx.fillStyle = '#123a5c'; path(f, tx, ty); ctx.fill();
+          ctx.strokeStyle = 'rgba(64,145,200,.55)'; ctx.lineWidth = 1.4; ctx.stroke();
+        } else if (f.type === 2) {
+          ctx.strokeStyle = '#16456e'; ctx.lineWidth = Math.max(3, 7 * scale);
+          ctx.lineCap = 'round'; path(f, tx, ty); ctx.stroke();
+          ctx.strokeStyle = 'rgba(90,170,225,.35)'; ctx.lineWidth = Math.max(1.2, 2.4 * scale);
+          path(f, tx, ty); ctx.stroke();
+        }
       });
       drawLayer('buildings', function (f, tx, ty) {
-        ctx.fillStyle = '#182234'; path(f, tx, ty); ctx.fill();
+        if (z < 13) return;
+        ctx.fillStyle = '#47566d'; path(f, tx, ty); ctx.fill();
+        ctx.strokeStyle = 'rgba(18,26,38,.85)'; ctx.lineWidth = 1; ctx.stroke();
       });
-      // roads: minor first, major last
-      var order = ['track', 'service', 'living_street', 'residential', 'unclassified',
+      drawLayer('boundaries', function (f, tx, ty) {
+        ctx.strokeStyle = 'rgba(160,175,195,.4)'; ctx.lineWidth = 1.4;
+        ctx.setLineDash([7, 6]); path(f, tx, ty); ctx.stroke(); ctx.setLineDash([]);
+      });
+      // roads: paths/rail/minor first, major last; casing + fill + lane centreline
+      function roadKind(f) { return (f.props.kind_detail || '').replace(/_link$/, ''); }
+      function strokeRoad(f, tx, ty, color, width, dash) {
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (dash) ctx.setLineDash(dash);
+        path(f, tx, ty); ctx.stroke();
+        if (dash) ctx.setLineDash([]);
+      }
+      var order = ['path', 'footway', 'steps', 'cycleway', 'track', 'service',
+                   'living_street', 'pedestrian', 'residential', 'unclassified',
                    'tertiary', 'secondary', 'primary', 'trunk', 'motorway'];
       order.forEach(function (kd) {
         drawLayer('roads', function (f, tx, ty) {
-          if ((f.props.kind_detail || '') !== kd) return;
-          var st = CV_ROAD[kd];
-          var wf = (kd==='motorway'||kd==='trunk'||kd==='primary') ? 1.25 :
-                   (kd==='secondary'||kd==='tertiary') ? 1.0 : 0.85;
-          ctx.strokeStyle = '#0a1220'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * wf * (z >= 13 ? 1.15 : 1));
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          path(f, tx, ty); ctx.stroke();
-          ctx.strokeStyle = st[0]; ctx.lineWidth = Math.max(1, st[1] * scale * wf * (z >= 13 ? 1.15 : 1));
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          path(f, tx, ty); ctx.stroke();
+          if (roadKind(f) !== kd) return;
+          var st = CV_ROAD[kd]; if (!st) return;
+          var major = kd==='motorway'||kd==='trunk'||kd==='primary';
+          var mid = kd==='secondary'||kd==='tertiary';
+          var wf = major ? 1.18 : mid ? 1.0 : 0.92;
+          var w = Math.max(kd==='footway'||kd==='path' ? 1 : 1.6,
+                           st[1] * Math.pow(scale, 0.72) * wf * (z >= 14 ? 1.12 : z <= 11 ? 0.8 : 1));
+          var casing = major ? '#151d29' : mid ? '#1a2331' : '#1e2837';
+          var cw = w + (major ? 3.2 : mid ? 2.4 : 1.5);
+          if (f.props.is_bridge) {  // bridge shadow so interchanges read as raised
+            ctx.save(); ctx.translate(0, 4);
+            strokeRoad(f, tx, ty, 'rgba(0,0,0,.4)', cw + 3);
+            ctx.restore();
+          }
+          strokeRoad(f, tx, ty, casing, cw, f.props.is_tunnel ? [10, 8] : null);
+          strokeRoad(f, tx, ty, st[0], w);
+          if (z >= 13 && (kd==='motorway'||kd==='trunk'||kd==='primary'))
+            strokeRoad(f, tx, ty, 'rgba(255,255,255,.6)', 1.3, [16, 14]);
+          else if (z >= 14 && kd==='secondary')
+            strokeRoad(f, tx, ty, 'rgba(255,255,255,.4)', 1.1, [12, 12]);
         });
       });
+      // rail / metro: grey line with sleeper dashes
+      drawLayer('roads', function (f, tx, ty) {
+        var kd = f.props.kind_detail || '';
+        if (kd !== 'rail' && kd !== 'subway' && kd !== 'light_rail') return;
+        strokeRoad(f, tx, ty, '#202a38', Math.max(2.6, 4 * scale));
+        strokeRoad(f, tx, ty, '#7c8a9e', Math.max(1.4, 2 * scale));
+        strokeRoad(f, tx, ty, 'rgba(20,28,40,.8)', Math.max(1.4, 2 * scale), [3, 7]);
+      });
+      // subtle vignette for depth (cheap, one gradient)
+      var vg = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.42, W/2, H/2, Math.max(W,H)*0.78);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,8,16,.22)');
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
       // labels: big bold Arabic only, like the approved preview.
       // POIs/English suppressed on home (clean map); POIs only in full map at high zoom.
       ctx.textAlign = 'center'; ctx.direction = 'rtl';
@@ -1195,13 +1262,13 @@ setTimeout(playDua,1200);
         ctx.strokeText(nm, px, py); ctx.fillStyle = color; ctx.fillText(nm, px, py);
         return true;
       }
-      // road names (major roads) + nearest named road for the street pill
-      var roadNames = {}, streetBest = null, streetBestD = 1e9;
-      var cxp = W / 2, cyp = H / 2;
-      if (mapState.gpsLat != null) {
+      // road names along the road + nearest road (street pill + current-road highlight)
+      var roadNames = {}, streetBest = null, streetBestD = 1e9, nearSeg = null, nearSegD = 1e9;
+      var cxp = W / 2, cyp = H / 2, hasGps = mapState.gpsLat != null;
+      if (hasGps) {
         var gp0 = cvProject(mapState.gpsLat, mapState.gpsLng, z);
         cxp = ox + gp0[0] * scale; cyp = oy + gp0[1] * scale;
-        labelBoxes.push([cxp, cyp, 120, 120]);
+        labelBoxes.push([cxp, cyp, 110, 110]);
       }
       if (!mapOpen) {
         labelBoxes.push([150, 40, 320, 64]);   // next-prayer pill
@@ -1209,29 +1276,88 @@ setTimeout(playDua,1200);
         labelBoxes.push([150, H - 32, 340, 56]); // credit
         labelBoxes.push([W / 2, H - 58, 480, 70]); // street pill
       }
-      if (z >= 12) drawLayer('roads', function (f, tx, ty) {
-        var kd = f.props.kind_detail || '';
+      function drawRoadLabel(nm, mx, my, ang, size, color) {
+        var w = Math.max(80, nm.length * size * 0.6);
+        if (mx - w/2 < 4 || mx + w/2 > W - 4 || my < 30 || my > H - 20) return false;
+        if (!labelFree(mx, my, w, size + 16)) return false;
+        labelBoxes.push([mx, my, w, size + 16]);
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+        ctx.font = '900 ' + size + 'px "Noto Kufi Arabic","Noto Sans Arabic",Cairo,sans-serif';
+        ctx.strokeStyle = 'rgba(16,24,38,.95)'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        ctx.strokeText(nm, 0, 0); ctx.fillStyle = color; ctx.fillText(nm, 0, 0);
+        ctx.restore();
+        return true;
+      }
+      var roadLabelCands = [];
+      if (z >= 11) drawLayer('roads', function (f, tx, ty) {
+        var kd = roadKind(f);
         var major = kd==='motorway'||kd==='trunk'||kd==='primary'||kd==='secondary';
-        if (!major && kd!=='tertiary') return;
-        var nm = arName(f); if (!nm) return;
+        var labelled = major || kd==='tertiary' || (zoom >= 15.3 && kd==='residential');
+        var nm = arName(f);
+        var box = featPxBox(f, tx, ty);
+        var nearGps = hasGps && box && cxp > box[0] - 90 && cxp < box[2] + 90 &&
+                      cyp > box[1] - 90 && cyp < box[3] + 90;
+        if (!nearGps && !(labelled && nm)) return;
         var k = 256 / f.extent, best = null, bestLen = 0;
         f.paths.forEach(function (pts) {
-          for (var pi = 0; pi < pts.length; pi++) {
-            var px = ox + (tx * 256 + pts[pi][0] * k) * scale;
-            var py = oy + (ty * 256 + pts[pi][1] * k) * scale;
-            var dd = (px - cxp) * (px - cxp) + (py - cyp) * (py - cyp);
-            if (dd < streetBestD) { streetBestD = dd; streetBest = nm; }
-            if (pi > 0) {
-              var qx = ox + (tx * 256 + pts[pi-1][0] * k) * scale;
-              var qy = oy + (ty * 256 + pts[pi-1][1] * k) * scale;
-              var seg = Math.hypot(px - qx, py - qy);
-              if (seg > bestLen) { bestLen = seg; best = [(px + qx) / 2, (py + qy) / 2]; }
+          var pxPts = pts.map(function (pt) {
+            return [ox + (tx * 256 + pt[0] * k) * scale, oy + (ty * 256 + pt[1] * k) * scale];
+          });
+          for (var pi = 1; pi < pxPts.length; pi++) {
+            var a = pxPts[pi-1], b = pxPts[pi];
+            var seg = Math.hypot(b[0]-a[0], b[1]-a[1]);
+            if (seg > bestLen) { bestLen = seg; best = [a, b]; }
+            if (nearGps && seg > 0) {
+              var t = Math.max(0, Math.min(1,
+                ((cxp-a[0])*(b[0]-a[0]) + (cyp-a[1])*(b[1]-a[1])) / (seg*seg)));
+              var qx = a[0] + t*(b[0]-a[0]), qy = a[1] + t*(b[1]-a[1]);
+              var dd = (qx-cxp)*(qx-cxp) + (qy-cyp)*(qy-cyp);
+              if (dd < nearSegD) {
+                nearSegD = dd;
+                nearSeg = { a: pxPts[Math.max(0, pi-2)], b: a, q: [qx, qy], c: b,
+                            d: pxPts[Math.min(pxPts.length-1, pi+1)] };
+                if (nm) { streetBestD = dd; streetBest = nm; }
+              }
             }
           }
         });
-        if (!major || !best || roadNames[nm]) return;
-        var size = (kd==='motorway'||kd==='trunk') ? 25 : kd==='primary' ? 23 : 21;
-        if (drawLabel(nm, best[0], best[1] - 14, size, '#ffffff')) roadNames[nm] = 1;
+        if (labelled && nm && best && !roadNames[nm]) {
+          var size = (kd==='motorway'||kd==='trunk') ? 23 : kd==='primary' ? 21 :
+                     kd==='secondary' ? 20 : kd==='tertiary' ? 18 : 16;
+          var need = Math.max(105, nm.length * size * 0.58);
+          if (bestLen >= need)
+            roadLabelCands.push({ nm: nm, a: best[0], b: best[1], size: size,
+              pri: major ? 0 : kd==='tertiary' ? 1 : 2,
+              color: kd==='motorway'||kd==='trunk' ? '#ffd9a0' : '#ffffff' });
+        }
+      });
+      // current-road highlight (route-like glow under the car)
+      if (nearSeg && nearSegD < 75 * 75) {
+        var hl = [nearSeg.a, nearSeg.b, nearSeg.q, nearSeg.c, nearSeg.d];
+        function hlStroke(color, width, dash) {
+          ctx.strokeStyle = color; ctx.lineWidth = width;
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          if (dash) ctx.setLineDash(dash);
+          ctx.beginPath();
+          hl.forEach(function (pt, i) { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
+          ctx.stroke(); if (dash) ctx.setLineDash([]);
+        }
+        hlStroke('rgba(45,212,191,.32)', 15);
+        hlStroke('rgba(45,212,191,.92)', 6.5);
+        hlStroke('rgba(255,255,255,.85)', 2, [2, 12]);
+      }
+      roadLabelCands.sort(function (x, y) { return x.pri - y.pri; });
+      var roadLabelsDrawn = 0;
+      roadLabelCands.forEach(function (c) {
+        if (roadLabelsDrawn >= (mapOpen ? 9 : 6) || roadNames[c.nm]) return;
+        var mx = (c.a[0] + c.b[0]) / 2, my = (c.a[1] + c.b[1]) / 2;
+        var ang = Math.atan2(c.b[1] - c.a[1], c.b[0] - c.a[0]);
+        if (ang > Math.PI/2) ang -= Math.PI; else if (ang < -Math.PI/2) ang += Math.PI;
+        var off = 15;
+        mx += Math.sin(ang) * off; my -= Math.cos(ang) * off;
+        if (drawRoadLabel(c.nm, mx, my, ang, c.size, c.color)) {
+          roadNames[c.nm] = 1; roadLabelsDrawn++;
+        }
       });
       var snEl = document.getElementById('streetName');
       if (snEl && !mapOpen) {
@@ -1240,20 +1366,68 @@ setTimeout(playDua,1200);
           snEl.style.display = 'block';
         } else snEl.style.display = 'none';
       }
+      // water name along the river
+      if (z >= 11) drawLayer('water', function (f, tx, ty) {
+        if (f.type !== 2) return;
+        var nm = arName(f); if (!nm || roadNames[nm]) return;
+        var k = 256 / f.extent, best = null, bestLen = 0;
+        f.paths.forEach(function (pts) {
+          for (var pi = 1; pi < pts.length; pi++) {
+            var a = [ox + (tx*256 + pts[pi-1][0]*k) * scale, oy + (ty*256 + pts[pi-1][1]*k) * scale];
+            var b = [ox + (tx*256 + pts[pi][0]*k) * scale, oy + (ty*256 + pts[pi][1]*k) * scale];
+            var seg = Math.hypot(b[0]-a[0], b[1]-a[1]);
+            if (seg > bestLen) { bestLen = seg; best = [a, b]; }
+          }
+        });
+        if (!best || bestLen < 130) return;
+        var ang = Math.atan2(best[1][1]-best[0][1], best[1][0]-best[0][0]);
+        if (ang > Math.PI/2) ang -= Math.PI; else if (ang < -Math.PI/2) ang += Math.PI;
+        if (drawRoadLabel(nm, (best[0][0]+best[1][0])/2, (best[0][1]+best[1][1])/2, ang, 20, '#8fd0f2'))
+          roadNames[nm] = 1;
+      });
+      // place / neighbourhood labels
+      var placeSeen = {};
       if (z >= 11) drawLayer('places', function (f, tx, ty) {
         var nm = arName(f);
-        if (!nm || !f.paths[0]) return;
+        if (!nm || !f.paths[0] || placeSeen[nm]) return;
+        if (z >= 13 && (f.props.capital === 'yes' || f.props.kind_detail === 'city')) return;
+        if ((f.props.min_zoom || 0) > z + 1) return;
         var k = 256 / f.extent, pt = f.paths[0][0];
         var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        drawLabel(nm, px, py, z >= 13 ? 24 : 27, '#ffffff');
+        var size = f.props.kind === 'neighbourhood' ? 23 : 20;
+        if (drawLabel(nm, px, py, size, '#f4f7fb')) placeSeen[nm] = 1;
       });
-      if (mapOpen && zoom >= 15.8) drawLayer('pois', function (f, tx, ty) {
-        var nm = arName(f);
-        if (!nm || !f.paths[0]) return;
-        var k = 256 / f.extent, pt = f.paths[0][0];
-        var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        drawLabel(nm, px, py, 18, '#e2e8f0');
-      });
+      // POIs: few, important, with a coloured dot (home too, decluttered)
+      var POI_PRI = { station: 0, hospital: 1, hotel: 2, museum: 3, attraction: 3,
+        park: 4, place_of_worship: 5, supermarket: 6, bank: 7, library: 8, school: 9 };
+      var POI_COL = { station: '#8ab4f8', hospital: '#f28b82', hotel: '#8ab4f8',
+        museum: '#c58af9', attraction: '#c58af9', park: '#81c995',
+        place_of_worship: '#fdd663', supermarket: '#f9ab78', bank: '#f9ab78',
+        library: '#c58af9', school: '#fdd663' };
+      if (z >= 13) {
+        var poiCands = [], poiSeen = {};
+        drawLayer('pois', function (f, tx, ty) {
+          var kind = f.props.kind || '';
+          if (!(kind in POI_PRI) || !f.paths[0]) return;
+          var nm = arName(f);
+          if (!nm || poiSeen[nm] || nm.length > 26) return;
+          var k = 256 / f.extent, pt = f.paths[0][0];
+          var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
+          if (px < 30 || px > W - 30 || py < 40 || py > H - 30) return;
+          poiSeen[nm] = 1;
+          poiCands.push({ nm: nm, px: px, py: py, pri: POI_PRI[kind], col: POI_COL[kind],
+                          d: (px-cxp)*(px-cxp) + (py-cyp)*(py-cyp) });
+        });
+        poiCands.sort(function (x, y) { return x.pri - y.pri || x.d - y.d; });
+        var poiDrawn = 0, poiMax = mapOpen ? 12 : 5;
+        poiCands.forEach(function (c) {
+          if (poiDrawn >= poiMax) return;
+          if (!drawLabel(c.nm, c.px, c.py - 16, 17, '#e8eef6')) return;
+          ctx.fillStyle = c.col; ctx.strokeStyle = '#101826'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(c.px, c.py + 4, 6, 0, 7); ctx.fill(); ctx.stroke();
+          poiDrawn++;
+        });
+      }
       // search pin
       if (cv.pin) {
         var pp = cvProject(cv.pin.lat, cv.pin.lng, z);
@@ -1264,31 +1438,32 @@ setTimeout(playDua,1200);
         ctx.lineTo(px2, py2 + 4); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px2, py2 - 14, 4, 0, 7); ctx.fill();
       }
-      // car marker: preview blue car body + teal halo, rotated by bearing
+      // car marker: Google-style navigation arrow + heading cone
       if (mapState.gpsLat != null) {
         var gp = cvProject(mapState.gpsLat, mapState.gpsLng, z);
         var gx = ox + gp[0] * scale, gy = oy + gp[1] * scale;
-        function rr(x, y, w, h, r) {
-          ctx.beginPath();
-          ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
-          ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
-          ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
-          ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
-        }
-        var halo = ctx.createRadialGradient(gx, gy, 4, gx, gy, 46);
-        halo.addColorStop(0, 'rgba(45,212,191,.5)'); halo.addColorStop(1, 'rgba(45,212,191,0)');
-        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(gx, gy, 46, 0, 7); ctx.fill();
+        var halo = ctx.createRadialGradient(gx, gy, 4, gx, gy, 52);
+        halo.addColorStop(0, 'rgba(66,133,244,.45)'); halo.addColorStop(1, 'rgba(66,133,244,0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(gx, gy, 52, 0, 7); ctx.fill();
         ctx.save(); ctx.translate(gx, gy);
         ctx.rotate((mapState.bearing >= 0 ? mapState.bearing : 0) * Math.PI / 180);
-        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
-        var grad = ctx.createLinearGradient(0, -36, 0, 36);
-        grad.addColorStop(0, '#38bdf8'); grad.addColorStop(1, '#0369a1');
-        rr(-22, -36, 44, 72, 16); ctx.fillStyle = grad; ctx.fill();
+        var cone = ctx.createRadialGradient(0, 0, 6, 0, 0, 88);
+        cone.addColorStop(0, 'rgba(66,133,244,.34)'); cone.addColorStop(1, 'rgba(66,133,244,0)');
+        ctx.fillStyle = cone; ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.arc(0, 0, 88, -Math.PI/2 - 0.5, -Math.PI/2 + 0.5);
+        ctx.closePath(); ctx.fill();
+        ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, -32); ctx.lineTo(21, 24); ctx.lineTo(0, 13); ctx.lineTo(-21, 24);
+        ctx.closePath();
+        var grad = ctx.createLinearGradient(0, -32, 0, 24);
+        grad.addColorStop(0, '#4a9bf5'); grad.addColorStop(1, '#1558b0');
+        ctx.fillStyle = grad; ctx.fill();
         ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = '#0b2239';
-        rr(-16, -20, 32, 20, 8); ctx.fill();
-        rr(-16, 12, 32, 12, 6); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -32); ctx.lineTo(21, 24); ctx.lineTo(0, 13); ctx.closePath();
+        ctx.fillStyle = 'rgba(10,45,95,.38)'; ctx.fill();
         ctx.restore();
       }
     });
