@@ -312,6 +312,47 @@ body{line-height:1.3}
 .credit{left:18px;bottom:16px;z-index:6;border-radius:999px;padding:6px 18px;font-size:16px;white-space:nowrap}
 .credit span{color:#f5b544;direction:ltr;display:inline-block}
 #streetName{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;background:#0f766e;color:#fff;font-size:21px;font-weight:900;border-radius:14px;padding:8px 26px;box-shadow:0 12px 28px rgba(0,0,0,.45);white-space:nowrap;display:none;max-width:520px;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v13.2: lighter + movements (2026-12-17) ===== */
+.trip,.card.prayer{display:none!important}
+.top{padding:14px 22px 0}
+#clock{font-size:60px}
+#date{font-size:19px}
+.chip{font-size:21px;padding:10px 24px}
+.col{top:88px;height:422px;gap:11px}
+.speedcard{justify-content:center;padding:10px}
+#ring{width:168px;height:168px}
+#ring svg{width:168px;height:168px}
+#speed{font-size:72px}
+#speedNum small{font-size:20px}
+#ringArc{transition:stroke-dashoffset .6s ease,stroke .4s ease}
+.tiles{gap:16px}
+.navtile{padding:16px 18px;font-size:34px;border-radius:28px}
+.navtile .ic{width:62px;height:62px;border-radius:20px}
+.navtile .ic svg{width:34px;height:34px}
+.navtile small{font-size:17px}
+.music{padding:13px 16px;gap:14px;border-radius:28px}
+.cover{width:62px;height:62px;border-radius:22px}
+.cover svg{width:42px;height:42px}
+#song{font-size:29px;max-width:180px}
+#artist{font-size:20px;max-width:180px}
+.controls button{font-size:32px}
+#play{width:62px;height:62px;font-size:28px}
+.eq{display:flex;align-items:flex-end;gap:3px;height:26px;direction:ltr}
+.eq i{width:5px;border-radius:3px;background:#2dd4bf;animation:eqb 1s ease-in-out infinite}
+.eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:90%;animation-delay:.15s;background:#f5b544}
+.eq i:nth-child(3){height:60%;animation-delay:.3s}.eq i:nth-child(4){height:100%;animation-delay:.45s;background:#db2777}
+@keyframes eqb{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.eq i{transform-origin:bottom}
+button{transition:transform .15s ease}
+button:active{transform:scale(.94)}
+.speedcard,.tiles,.music,.dock{animation:riseIn .7s ease both}
+.tiles{animation-delay:.12s}.music{animation-delay:.24s}.dock{animation-delay:.36s}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.homemap-ctrl button.followbtn{animation:followPulse 2s ease-in-out infinite}
+@keyframes followPulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}50%{box-shadow:0 0 0 12px rgba(45,212,191,0)}}
+#ring{animation:ringGlow 2.4s ease-in-out infinite;border-radius:50%}
+@keyframes ringGlow{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.18)}50%{box-shadow:0 0 34px 4px rgba(45,212,191,.28)}}
 </style>
 </head>
 <body data-homeSimple="1">
@@ -338,7 +379,7 @@ body{line-height:1.3}
           </div>
         </div>
         <div class="card music">
-          <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+          <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="eq"><i></i><i></i><i></i><i></i></div>
           <div><div id="song">أنغامي</div><div id="artist">شغّل من موبايلك</div></div>
           <div class="controls"><button id="prev" aria-label="السابق">&#9198;</button><button id="play" aria-label="تشغيل">&#9654;</button><button id="next" aria-label="التالي">&#9197;</button></div>
         </div>
@@ -410,7 +451,7 @@ body{line-height:1.3}
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v11.8</span></div>
+      <div class="srow"><span>النسخة</span><span>v13.2</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
