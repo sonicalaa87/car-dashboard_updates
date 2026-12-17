@@ -354,9 +354,72 @@ button:active{transform:scale(.94)}
 @keyframes followPulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}50%{box-shadow:0 0 0 12px rgba(45,212,191,0)}}
 #ring{animation:ringGlow 2.4s ease-in-out infinite;border-radius:50%}
 @keyframes ringGlow{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.18)}50%{box-shadow:0 0 34px 4px rgba(45,212,191,.28)}}
+
+/* ===== v13.4: themes (2026-12-17) ===== */
+body{--acc:#2dd4bf;--acc2:#0f766e;--bg1:#16324f;--bg2:#0a1220;--bg3:#060b14;--gold:#f5b544;--mapfilter:none}
+body[data-theme="gold"]{--acc:#f5b544;--acc2:#b45309;--bg1:#3d2c10;--bg2:#1a1206;--bg3:#0e0903;--gold:#2dd4bf;--mapfilter:sepia(.45) hue-rotate(-12deg) saturate(1.15)}
+body[data-theme="blue"]{--acc:#38bdf8;--acc2:#1d4ed8;--bg1:#143d73;--bg2:#081426;--bg3:#040a18;--gold:#f5b544;--mapfilter:hue-rotate(18deg) saturate(1.1)}
+body[data-theme="emerald"]{--acc:#34d399;--acc2:#047857;--bg1:#0e4030;--bg2:#071a14;--bg3:#04100c;--gold:#f5b544;--mapfilter:hue-rotate(-28deg) saturate(1.1)}
+body[data-theme="light"]{--acc:#0f766e;--acc2:#0d9488;--bg1:#ffffff;--bg2:#eef2f5;--bg3:#e2eaf0;--gold:#b45309;--mapfilter:invert(.92) hue-rotate(180deg) saturate(.65) brightness(1.05)}
+#stage{background:radial-gradient(900px 600px at 85% -10%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%)}
+.panel{background:radial-gradient(900px 600px at 85% -10%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%)}
+#ringArc{stroke:var(--acc)}
+#speedNum small{color:var(--acc)}
+.chip b{color:var(--acc)}
+#date b{color:var(--gold)}
+.credit span{color:var(--gold)}
+.dock button.on{color:var(--acc)}
+.eq i{background:var(--acc)}
+.eq i:nth-child(2){background:var(--gold)}
+#play{background:var(--gold)}
+.close,.mbtn,#streetName,#toast{background:var(--acc2)}
+#navHome{background:linear-gradient(135deg,var(--acc2),var(--acc))!important}
+.homemap-ctrl button.followbtn{color:var(--acc)}
+.homemap-ctrl button.paused{background:var(--acc2)}
+#dua{border-color:var(--acc)}
+#dua h3{color:var(--acc)}
+#mapSpeed{border-color:var(--acc)}
+#cvMap{filter:var(--mapfilter)}
+@keyframes followPulse{0%,100%{box-shadow:0 0 0 0 rgba(128,128,128,.0)}50%{box-shadow:0 0 0 12px rgba(128,128,128,0)}}
+.homemap-ctrl button.followbtn{animation:none;box-shadow:0 0 0 2px var(--acc) inset}
+#ring{animation:none;box-shadow:0 0 34px 2px var(--bg1)}
+/* theme picker */
+.themegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:11px}
+.themebtn{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 13px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:3px solid rgba(255,255,255,.14);color:#fff;font-size:19px;font-weight:900;line-height:1.25}
+.themebtn .sw{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.55);flex:none}
+.themebtn.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.themebtn .ck{font-size:15px;color:var(--acc);height:19px;font-weight:900}
+/* light clean theme */
+body[data-theme="light"]{color:#14181d}
+body[data-theme="light"] #stage{background:linear-gradient(160deg,#ffffff 0%,#eef2f5 55%,#e2eaf0 100%)}
+body[data-theme="light"] .panel{background:linear-gradient(160deg,#ffffff 0%,#eef2f5 60%,#e2eaf0 100%)}
+body[data-theme="light"] #clock,body[data-theme="light"] #speed,body[data-theme="light"] #song{color:#14181d}
+body[data-theme="light"] #date,body[data-theme="light"] #artist{color:#3f4a57}
+body[data-theme="light"] .chip{background:#14181d;color:#fff}
+body[data-theme="light"] .chip b{color:#2dd4bf}
+body[data-theme="light"] .card{background:#ffffff;border:1px solid #dde5ec;box-shadow:0 8px 24px rgba(20,24,29,.08)}
+body[data-theme="light"] .controls button{color:#14181d}
+body[data-theme="light"] .dock{background:rgba(255,255,255,.92);border-color:#dde5ec}
+body[data-theme="light"] .dock button{color:#3f4a57}
+body[data-theme="light"] .dock button.on{color:#0f766e}
+body[data-theme="light"] .mapcard{background:#e8eef3}
+body[data-theme="light"] .mapcard::after{background:linear-gradient(90deg,transparent 78%,rgba(238,242,245,.92) 100%)}
+body[data-theme="light"] #homeMapMsg,body[data-theme="light"] #mapMsg{color:#3f4a57}
+body[data-theme="light"] .credit{background:rgba(255,255,255,.92);color:#14181d}
+body[data-theme="light"] .phead h2{color:#14181d}
+body[data-theme="light"] .srow,body[data-theme="light"] .mrow,body[data-theme="light"] .odo,body[data-theme="light"] .appbtn{background:#ffffff;border:1px solid #dde5ec;color:#14181d;box-shadow:0 6px 18px rgba(20,24,29,.06)}
+body[data-theme="light"] .mname small,body[data-theme="light"] .msub,body[data-theme="light"] .appsmsg{color:#3f4a57}
+body[data-theme="light"] .themebtn{background:#ffffff;border-color:#dde5ec;color:#14181d}
+body[data-theme="light"] .themebtn.on{border-color:#0f766e;box-shadow:0 0 0 2px #0f766e}
+body[data-theme="light"] .themebtn .ck{color:#0f766e}
+body[data-theme="light"] #mapWrap{background:#e8eef3}
+body[data-theme="light"] .odo input{background:#f0f2f5;border-color:#cbd5e1;color:#14181d}
+body[data-theme="light"] #dua{background:rgba(255,255,255,.97)}
+body[data-theme="light"] #dua p{color:#14181d}
 </style>
 </head>
 <body data-homeSimple="1">
+<script>try{document.body.setAttribute('data-theme',localStorage.getItem('themeV1')||'teal')}catch(e){}</script>
 <div id="stage">
   <div id="home">
     <div class="top">
@@ -449,10 +512,17 @@ button:active{transform:scale(.94)}
   <div class="panel hidden" id="setPanel">
     <div class="phead"><h2>الإعدادات</h2><button class="close" data-close>رجوع</button></div>
     <div class="scroll">
+      <div class="srow" style="display:block"><div style="margin-bottom:12px">ثيم الشاشة</div><div class="themegrid" id="themeGrid">
+        <button class="themebtn" data-theme="teal"><span class="sw" style="background:linear-gradient(135deg,#0a1220 40%,#2dd4bf)"></span>داكن تركوازي<span class="ck"></span></button>
+        <button class="themebtn" data-theme="gold"><span class="sw" style="background:linear-gradient(135deg,#1a1206 40%,#f5b544)"></span>ذهبي فخم<span class="ck"></span></button>
+        <button class="themebtn" data-theme="blue"><span class="sw" style="background:linear-gradient(135deg,#081426 40%,#38bdf8)"></span>أزرق ملكي<span class="ck"></span></button>
+        <button class="themebtn" data-theme="emerald"><span class="sw" style="background:linear-gradient(135deg,#071a14 40%,#34d399)"></span>زمردي<span class="ck"></span></button>
+        <button class="themebtn" data-theme="light"><span class="sw" style="background:linear-gradient(135deg,#ffffff 40%,#0f766e)"></span>فاتح نظيف<span class="ck"></span></button>
+      </div></div>
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v13.2</span></div>
+      <div class="srow"><span>النسخة</span><span>v13.4</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -694,6 +764,22 @@ $('homeFollow').addEventListener('click',function(){mapState.zoom=Math.max(mapSt
 $('zoomIn').addEventListener('click',function(){mapState.zoom=Math.min(16,mapState.zoom+1);cvDraw(true)});
 $('zoomOut').addEventListener('click',function(){mapState.zoom=Math.max(5,mapState.zoom-1);cvDraw(true)});
 $('followBtn').addEventListener('click',function(){mapState.zoom=Math.max(mapState.zoom,15);resumeFollow()});
+/* ---- themes v13.4 ---- */
+var THEME_NAMES={teal:'داكن تركوازي',gold:'ذهبي فخم',blue:'أزرق ملكي',emerald:'زمردي',light:'فاتح نظيف'};
+function applyTheme(name,quiet){
+  if(!THEME_NAMES[name])name='teal';
+  document.body.setAttribute('data-theme',name);
+  try{localStorage.setItem('themeV1',name)}catch(e){}
+  var btns=document.querySelectorAll('.themebtn');
+  for(var i=0;i<btns.length;i++){var on=btns[i].getAttribute('data-theme')===name;
+    btns[i].classList.toggle('on',on);
+    var ck=btns[i].querySelector('.ck');if(ck)ck.textContent=on?'✓ مختار':'';}
+  if(!quiet)toast('الثيم: '+THEME_NAMES[name]);
+}
+(function(){var t='teal';try{t=localStorage.getItem('themeV1')||'teal'}catch(e){}applyTheme(t,true);
+  var btns=document.querySelectorAll('.themebtn');
+  for(var i=0;i<btns.length;i++)(function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-theme'))})})(btns[i]);
+})();
 $('dimBtn').addEventListener('click',function(){$('dim').classList.toggle('hidden')});
 $('sysBtn').addEventListener('click',function(){
   if(window.CarDash&&window.CarDash.openSettings){try{window.CarDash.openSettings();return}catch(e){}}
