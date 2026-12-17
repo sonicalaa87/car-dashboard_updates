@@ -267,24 +267,51 @@ button{color:#fff}
 #dua p{color:#fff}
 #toast{background:#0f766e;color:#fff}
 
-/* v13 fit fixes */
-.top{height:70px;padding-top:10px}
-#date{font-size:15px;max-width:252px}
-.col{top:74px;height:438px;gap:8px}
-#ring{width:118px;height:118px}
-#ring svg{width:118px;height:118px}
-#speed{font-size:50px}
-.card{padding:8px 14px}
-.trow{padding:4px 12px;margin-bottom:5px}
-.name{margin-bottom:6px}
-.navtile{padding:10px 14px;font-size:27px}
-.navtile .ic{width:46px;height:46px}
-.cover{width:48px;height:48px}
-#play{width:48px;height:48px}
-.pt{padding:4px 2px}
-.pt b{font-size:21px;line-height:1.2}
-body{line-height:1.3}.trow,.pt,.navtile{line-height:1.25}
-#date{font-size:14px;line-height:1.4}.top{padding-top:8px}.dock button{font-size:14px;margin:0 2px;padding:8px 1px}
+/* ===== v13.1: real page = approved preview exactly (2026-12-17) ===== */
+body{line-height:1.3}
+.top{height:auto;padding:16px 22px 0;align-items:flex-end;justify-content:space-between}
+#clock{font-size:46px;line-height:1}
+#date{font-size:17px;font-weight:800;color:#cbd5e1;text-align:left;line-height:1.5;white-space:nowrap;max-width:none}
+#date b{color:#f5b544}
+.chip{font-size:19px}
+.chip b{color:#2dd4bf}
+.col{top:77px;height:432px;gap:10px}
+.card{padding:10px 16px;border-radius:28px}
+#ring{width:134px;height:134px}
+#ring svg{width:134px;height:134px}
+#speed{font-size:58px}
+#speedNum small{font-size:17px}
+.name{font-size:20px;margin-bottom:8px}
+.trow{padding:6px 12px;margin-bottom:7px;white-space:nowrap;line-height:1.3}
+.tlast{display:none}
+.tiles{gap:13px}
+.navtile{display:flex;align-items:center;gap:14px;text-align:right;padding:12px 16px;font-size:29px;line-height:1.15}
+.navtile .ic{width:50px;height:50px;border-radius:18px;flex:none;align-items:center;justify-content:center}
+.navtile small{font-size:15px;line-height:1.3}
+.music{border-radius:24px;padding:9px 16px;gap:13px}
+.cover{width:54px;height:54px;border-radius:18px;flex:none;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;box-shadow:none}
+.cover svg{width:32px;height:32px}
+#song{font-size:23px;max-width:170px}
+#artist{font-size:17px;max-width:170px}
+.controls{gap:10px}
+.controls button{font-size:26px;padding:4px}
+#play{width:54px;height:54px;font-size:23px}
+.card.prayer{background:none;border:0;padding:0;border-radius:0}
+.ptimes{gap:8px}
+.pt{border-radius:16px;padding:6px 2px;line-height:1.3}
+.pt small{font-size:17px}
+.pt b{font-size:22px;line-height:1.3}
+.dock{right:22px;bottom:14px;width:402px;height:auto;display:flex;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:8px 6px;box-shadow:none}
+.dock button{flex:1;background:none;border:0;margin:0;padding:0;color:#e2e8f0;font-size:13.5px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;line-height:1.3;border-radius:0}
+.dock button.on{color:#2dd4bf;background:none}
+.dock .ic svg{width:28px;height:28px}
+.mapcard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 78%,rgba(6,11,20,.92) 100%);pointer-events:none;z-index:3}
+.homemap-ctrl{top:86px;left:18px;gap:10px;z-index:6}
+.homemap-ctrl button{width:56px;height:56px;border-radius:18px;padding:0;white-space:nowrap}
+.homemap-ctrl button.followbtn{font-size:15px;color:#2dd4bf}
+.credit{left:18px;bottom:16px;z-index:6;border-radius:999px;padding:6px 18px;font-size:16px;white-space:nowrap}
+.credit span{color:#f5b544;direction:ltr;display:inline-block}
+#streetName{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;background:#0f766e;color:#fff;font-size:21px;font-weight:900;border-radius:14px;padding:8px 26px;box-shadow:0 12px 28px rgba(0,0,0,.45);white-space:nowrap;display:none;max-width:520px;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body data-homeSimple="1">
@@ -305,20 +332,20 @@ body{line-height:1.3}.trow,.pt,.navtile{line-height:1.25}
           <div class="trip">
             <div class="name">أهلاً علاء الغرباوي</div>
             <div class="h">ملخص الرحلة</div>
-            <div class="trow"><small>المسافة</small><b><span id="tripDist">0.0</span> <span>كم</span></b></div>
+            <div class="trow"><small>مسافة الرحلة</small><b><span id="tripDist">0.0</span> <span>كم</span></b></div>
             <div class="trow"><small>مدة القيادة</small><b id="tripDur">0 د</b></div>
             <div class="tlast" id="tripLast">آخر رحلة: —</div>
           </div>
         </div>
         <div class="card music">
-          <img class="cover" src="data:image/webp;base64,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" alt="">
+          <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
           <div><div id="song">أنغامي</div><div id="artist">شغّل من موبايلك</div></div>
           <div class="controls"><button id="prev" aria-label="السابق">&#9198;</button><button id="play" aria-label="تشغيل">&#9654;</button><button id="next" aria-label="التالي">&#9197;</button></div>
         </div>
         <div class="card prayer"><div class="h">مواقيت الصلاة</div><div class="ptimes" id="ptimes"></div></div>
         <div class="tiles">
-          <button class="tile navtile" id="navHome"><span class="ic" style="background:#e6f4f1;color:#0f766e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg></span><span>البيت<small id="navHomeSub">ملاحة Google Maps</small></span></button>
-          <button class="tile navtile" id="navWork"><span class="ic" style="background:#e8eefc;color:#2456c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span>الشغل<small id="navWorkSub">ملاحة Google Maps</small></span></button>
+          <button class="tile navtile" id="navHome"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span>البيت<small id="navHomeSub">دوس للملاحة</small></span></button>
+          <button class="tile navtile" id="navWork"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/><path d="M3 13h18"/></svg></span><span>الشغل<small id="navWorkSub">دوس للملاحة</small></span></button>
         </div>
       </div>
       <div class="mapcard">
@@ -339,17 +366,17 @@ body{line-height:1.3}.trow,.pt,.navtile{line-height:1.25}
           <div class="door" id="doorL" style="left:8%"></div><div class="door" id="doorR" style="right:8%"></div>
           <div id="trunk">الشنطة مفتوحة</div>
         </div>
-        <div class="credit">تطوير م. علاء الغرباوي • 01008789064</div>
+        <div id="streetName"></div>
+        <div class="credit">تطوير م. علاء الغرباوي <span>01008789064</span></div>
       </div>
     </div>
     <div class="dock">
-      <button data-act="map" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>الخريطة</button>
-      <button data-act="anghami"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>أنغامي</button>
-      <button data-act="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>واتساب</button>
-      <button data-act="maint"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>الصيانة</button>
-      <button data-act="adhkar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="6.5" cy="8" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><circle cx="5" cy="13.5" r="2.2"/><circle cx="19" cy="13.5" r="2.2"/><circle cx="8" cy="18.5" r="2.2"/><circle cx="16" cy="18.5" r="2.2"/></svg></span>أذكار</button>
-      <button data-act="apps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>كل التطبيقات</button>
-      <button data-act="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></span>الإعدادات</button>
+      <button data-act="map" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>الخريطة</button>
+      <button data-act="apps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>التطبيقات</button>
+      <button data-act="maint"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>الصيانة</button>
+      <button data-act="adhkar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="6" cy="10" r="2.4"/><circle cx="18" cy="10" r="2.4"/><circle cx="7.5" cy="17" r="2.4"/><circle cx="16.5" cy="17" r="2.4"/><circle cx="12" cy="20" r="2.4"/></svg></span>أذكار</button>
+      <button data-act="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>واتساب</button>
+      <button data-act="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>الإعدادات</button>
     </div>
   </div>
 
@@ -448,17 +475,18 @@ function renderPrayer(now){var mins=now.getHours()*60+now.getMinutes();
   PKEYS.forEach(function(k){html+='<div class="pt'+(k===next?' next':'')+'"><small>'+PNAMES[k]+'</small><b>'+fmt12(t[k])+'</b></div>'});
   $('ptimes').innerHTML=html;
   if(next){var d=t[next]-mins;
-    $('pnext').textContent=PNAMES[next]+' '+fmt12(t[next])+' • باقي '+(d>=60?Math.floor(d/60)+' س '+(d%60)+' د':d+' دقيقة');
+    $('pnext').innerHTML='الصلاة الجاية: <b>'+PNAMES[next]+' '+fmt12(t[next])+'</b>';
     $('pnext').classList.toggle('pulse',d<=5);
-  }else{$('pnext').textContent='الفجر غداً';$('pnext').classList.remove('pulse')}}
+  }else{$('pnext').innerHTML='الصلاة الجاية: <b>'+PNAMES.fajr+' '+fmt12(t.fajr)+'</b>';$('pnext').classList.remove('pulse')}}
 /* ---- clock + sky (1s tick, DOM writes only on change) ---- */
 var lastMin=-1,lastHour=-1;
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function tick(force){var now=cairoNow(),mins=now.getHours()*60+now.getMinutes();
   if(force||mins!==lastMin){lastMin=mins;
-    $('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
-    var hijri='';try{hijri=' • '+new Intl.DateTimeFormat('ar-EG-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
-    $('date').textContent=DAYS[now.getDay()]+' '+now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear()+hijri;
+    $('clock').textContent=(((now.getHours()+11)%12)+1)+':'+pad(now.getMinutes());
+    var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var hijri='';try{hijri=new Intl.DateTimeFormat('ar-EG-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+    $('date').innerHTML=DAYS[now.getDay()]+' '+now.getDate()+' '+MONTHS[now.getMonth()]+(hijri?'<br><b>'+hijri+'</b>':'');
     renderPrayer(now)}
   var h=now.getHours();
   if(force||h!==lastHour){lastHour=h;var night=h>=19||h<5;
@@ -536,7 +564,7 @@ setInterval(function(){if(document.hidden||panelOpen||!window.CarDash||!window.C
 function navSaved(key){try{var v=localStorage.getItem('nav_'+key);return v?JSON.parse(v):null}catch(e){return null}}
 function navRefresh(){[['home','navHomeSub'],['work','navWorkSub']].forEach(function(x){
   var el=$(x[1]);if(!el)return;var sv=navSaved(x[0]);
-  el.textContent=sv?'محفوظ هنا ✓ • دوس للملاحة':'محفوظ ✓ • دوس للملاحة';
+  el.textContent='دوس للملاحة';
   el.classList.toggle('saved',!!sv)})}
 var NAV_DEFAULT={home:'30.123991,31.737043',work:'30.115428,31.409489'};
 function navGo(key,label){var sv=navSaved(key);
@@ -629,7 +657,8 @@ function fmtDur(ms){var m=Math.max(0,Math.round(ms/60000));
   if(m<60)return m+' د';var h=Math.floor(m/60);return h+' س '+(m%60)+' د'}
 function renderTrip(){var d=$('tripDist');if(!d)return;
   d.textContent=trip.dist.toFixed(1);
-  $('tripDur').textContent=trip.start?fmtDur((trip.last||Date.now())-trip.start):'0 د';
+  var _dm=trip.start?Math.max(0,Math.round(((trip.last||Date.now())-trip.start)/60000)):0;
+  $('tripDur').innerHTML=_dm<60?_dm+' <span>دقيقة</span>':fmtDur(_dm*60000);
   $('tripLast').innerHTML=trip.lastTrip?
     'آخر رحلة: <b>'+trip.lastTrip.dist.toFixed(1)+' كم</b> • <b>'+fmtDur(trip.lastTrip.dur)+'</b>':'آخر رحلة: —'}
 function tripGapCheck(now){if(trip.start&&trip.last&&now-trip.last>1800000){
@@ -917,9 +946,9 @@ setTimeout(playDua,1200);
     return [x, y];
   }
   var CV_ROAD = { motorway: ['#f59e0b', 7], trunk: ['#fbbf24', 6.5],
-    primary: ['#e2e8f0', 5], secondary: ['#cbd5e1', 4.6], tertiary: ['#94a3b8', 4.2],
-    residential: ['#46536b', 3.6], living_street: ['#39465e', 3],
-    service: ['#333f55', 2.6], unclassified: ['#46536b', 3.6], track: ['#2c3648', 2] };
+    primary: ['#e2e8f0', 5], secondary: ['#cbd5e1', 4.4], tertiary: ['#7d8aa0', 3.6],
+    residential: ['#2e3a4f', 2.7], living_street: ['#2a3549', 2.4],
+    service: ['#242f42', 2], unclassified: ['#2e3a4f', 2.7], track: ['#202a3c', 1.7] };
   var cvLastDraw = 0;
   function cvDraw(force) {
     if (!cv.on || !cv.ctx || document.hidden) return;
@@ -987,7 +1016,7 @@ setTimeout(playDua,1200);
         path(f, tx, ty); if (f.type === 3) ctx.fill(); else ctx.stroke();
       });
       drawLayer('buildings', function (f, tx, ty) {
-        ctx.fillStyle = '#1e293b'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#182234'; path(f, tx, ty); ctx.fill();
       });
       // roads: minor first, major last
       var order = ['track', 'service', 'living_street', 'residential', 'unclassified',
@@ -996,39 +1025,99 @@ setTimeout(playDua,1200);
         drawLayer('roads', function (f, tx, ty) {
           if ((f.props.kind_detail || '') !== kd) return;
           var st = CV_ROAD[kd];
-          ctx.strokeStyle = '#0a1220'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * (z >= 13 ? 1.5 : 1));
+          var wf = (kd==='motorway'||kd==='trunk'||kd==='primary') ? 1.25 :
+                   (kd==='secondary'||kd==='tertiary') ? 1.0 : 0.85;
+          ctx.strokeStyle = '#0a1220'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * wf * (z >= 13 ? 1.15 : 1));
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           path(f, tx, ty); ctx.stroke();
-          ctx.strokeStyle = st[0]; ctx.lineWidth = Math.max(1, st[1] * scale * (z >= 13 ? 1.4 : 1));
+          ctx.strokeStyle = st[0]; ctx.lineWidth = Math.max(1, st[1] * scale * wf * (z >= 13 ? 1.15 : 1));
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           path(f, tx, ty); ctx.stroke();
         });
       });
-      // labels
+      // labels: big bold Arabic only, like the approved preview.
+      // POIs/English suppressed on home (clean map); POIs only in full map at high zoom.
       ctx.textAlign = 'center'; ctx.direction = 'rtl';
-      if (z >= 11) drawLayer('places', function (f, tx, ty) {
-        var nm = f.props['name:ar'] || f.props.name;
-        if (!nm || !f.paths[0]) return;
-        var k = 256 / f.extent, pt = f.paths[0][0];
-        var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        ctx.font = '900 ' + (z >= 13 ? 24 : 27) + 'px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 7;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, px, py);
-      });
       var labelBoxes = [];
-      if (z >= 14) drawLayer('pois', function (f, tx, ty) {
+      function arName(f) {
         var nm = f.props['name:ar'] || f.props.name;
-        if (!nm || !f.paths[0]) return;
-        var k = 256 / f.extent, pt = f.paths[0][0];
-        var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
+        return (nm && /[\u0600-\u06FF]/.test(nm)) ? nm : null;
+      }
+      function labelFree(px, py, w, h) {
         for (var bi = 0; bi < labelBoxes.length; bi++) {
           var bb = labelBoxes[bi];
-          if (Math.abs(bb[0] - px) < 130 && Math.abs(bb[1] - py) < 32) return;
+          if (Math.abs(bb[0] - px) < (bb[2] + w) / 2 && Math.abs(bb[1] - py) < (bb[3] + h) / 2) return false;
         }
-        labelBoxes.push([px, py]);
-        ctx.font = '900 19px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 6;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#e2e8f0'; ctx.fillText(nm, px, py);
+        return true;
+      }
+      function drawLabel(nm, px, py, size, color) {
+        var w = Math.max(90, nm.length * size * 0.62);
+        if (px - w / 2 < 6 || px + w / 2 > W - 6 || py < 34 || py > H - 24) return false;
+        if (!labelFree(px, py, w, size + 14)) return false;
+        labelBoxes.push([px, py, w, size + 14]);
+        ctx.font = '900 ' + size + 'px "Noto Kufi Arabic","Noto Sans Arabic",Cairo,sans-serif';
+        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+        ctx.strokeText(nm, px, py); ctx.fillStyle = color; ctx.fillText(nm, px, py);
+        return true;
+      }
+      // road names (major roads) + nearest named road for the street pill
+      var roadNames = {}, streetBest = null, streetBestD = 1e9;
+      var cxp = W / 2, cyp = H / 2;
+      if (mapState.gpsLat != null) {
+        var gp0 = cvProject(mapState.gpsLat, mapState.gpsLng, z);
+        cxp = ox + gp0[0] * scale; cyp = oy + gp0[1] * scale;
+        labelBoxes.push([cxp, cyp, 120, 120]);
+      }
+      if (!mapOpen) {
+        labelBoxes.push([150, 40, 320, 64]);   // next-prayer pill
+        labelBoxes.push([46, 178, 96, 210]);   // + / - / موقعي
+        labelBoxes.push([150, H - 32, 340, 56]); // credit
+        labelBoxes.push([W / 2, H - 58, 480, 70]); // street pill
+      }
+      if (z >= 12) drawLayer('roads', function (f, tx, ty) {
+        var kd = f.props.kind_detail || '';
+        var major = kd==='motorway'||kd==='trunk'||kd==='primary'||kd==='secondary';
+        if (!major && kd!=='tertiary') return;
+        var nm = arName(f); if (!nm) return;
+        var k = 256 / f.extent, best = null, bestLen = 0;
+        f.paths.forEach(function (pts) {
+          for (var pi = 0; pi < pts.length; pi++) {
+            var px = ox + (tx * 256 + pts[pi][0] * k) * scale;
+            var py = oy + (ty * 256 + pts[pi][1] * k) * scale;
+            var dd = (px - cxp) * (px - cxp) + (py - cyp) * (py - cyp);
+            if (dd < streetBestD) { streetBestD = dd; streetBest = nm; }
+            if (pi > 0) {
+              var qx = ox + (tx * 256 + pts[pi-1][0] * k) * scale;
+              var qy = oy + (ty * 256 + pts[pi-1][1] * k) * scale;
+              var seg = Math.hypot(px - qx, py - qy);
+              if (seg > bestLen) { bestLen = seg; best = [(px + qx) / 2, (py + qy) / 2]; }
+            }
+          }
+        });
+        if (!major || !best || roadNames[nm]) return;
+        var size = (kd==='motorway'||kd==='trunk') ? 25 : kd==='primary' ? 23 : 21;
+        if (drawLabel(nm, best[0], best[1] - 14, size, '#ffffff')) roadNames[nm] = 1;
+      });
+      var snEl = document.getElementById('streetName');
+      if (snEl && !mapOpen) {
+        if (streetBest && streetBestD < 110 * 110) {
+          if (snEl.textContent !== streetBest) snEl.textContent = streetBest;
+          snEl.style.display = 'block';
+        } else snEl.style.display = 'none';
+      }
+      if (z >= 11) drawLayer('places', function (f, tx, ty) {
+        var nm = arName(f);
+        if (!nm || !f.paths[0]) return;
+        var k = 256 / f.extent, pt = f.paths[0][0];
+        var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
+        drawLabel(nm, px, py, z >= 13 ? 24 : 27, '#ffffff');
+      });
+      if (mapOpen && zoom >= 15.8) drawLayer('pois', function (f, tx, ty) {
+        var nm = arName(f);
+        if (!nm || !f.paths[0]) return;
+        var k = 256 / f.extent, pt = f.paths[0][0];
+        var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
+        drawLabel(nm, px, py, 18, '#e2e8f0');
       });
       // search pin
       if (cv.pin) {
@@ -1040,15 +1129,31 @@ setTimeout(playDua,1200);
         ctx.lineTo(px2, py2 + 4); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px2, py2 - 14, 4, 0, 7); ctx.fill();
       }
-      // car marker
+      // car marker: preview blue car body + teal halo, rotated by bearing
       if (mapState.gpsLat != null) {
         var gp = cvProject(mapState.gpsLat, mapState.gpsLng, z);
         var gx = ox + gp[0] * scale, gy = oy + gp[1] * scale;
+        function rr(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+          ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+          ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+          ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+        }
+        var halo = ctx.createRadialGradient(gx, gy, 4, gx, gy, 46);
+        halo.addColorStop(0, 'rgba(45,212,191,.5)'); halo.addColorStop(1, 'rgba(45,212,191,0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(gx, gy, 46, 0, 7); ctx.fill();
         ctx.save(); ctx.translate(gx, gy);
         ctx.rotate((mapState.bearing >= 0 ? mapState.bearing : 0) * Math.PI / 180);
-        ctx.fillStyle = '#2dd4bf'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(12, 13); ctx.lineTo(0, 6);
-        ctx.lineTo(-12, 13); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+        var grad = ctx.createLinearGradient(0, -36, 0, 36);
+        grad.addColorStop(0, '#38bdf8'); grad.addColorStop(1, '#0369a1');
+        rr(-22, -36, 44, 72, 16); ctx.fillStyle = grad; ctx.fill();
+        ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#0b2239';
+        rr(-16, -20, 32, 20, 8); ctx.fill();
+        rr(-16, 12, 32, 12, 6); ctx.fill();
         ctx.restore();
       }
     });
