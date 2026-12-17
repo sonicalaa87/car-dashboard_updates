@@ -416,6 +416,24 @@ body[data-theme="light"] #mapWrap{background:#e8eef3}
 body[data-theme="light"] .odo input{background:#f0f2f5;border-color:#cbd5e1;color:#14181d}
 body[data-theme="light"] #dua{background:rgba(255,255,255,.97)}
 body[data-theme="light"] #dua p{color:#14181d}
+
+/* ===== v13.6: clarity boost for head unit glare (2026-12-17) ===== */
+.dock button{font-size:14.5px}
+.dock .ic svg{width:31px;height:31px}
+#date{font-size:20px;color:#eef3f9}
+#artist{font-size:19px;color:#e8eef6;font-weight:900}
+#song{font-size:28px}
+.navtile small{font-size:18px;font-weight:900}
+.credit{font-size:17px;font-weight:900;background:rgba(6,12,22,.92);color:#fff}
+#streetName{font-size:24px;padding:10px 30px}
+.chip{font-size:22px}
+.homemap-ctrl button.followbtn{font-size:17px;font-weight:900}
+.mapopen{font-size:17px}
+.maphint{font-size:17px}
+#cvMap{image-rendering:auto}
+.card{border-color:rgba(255,255,255,.22)}
+body[data-theme="light"] #date,body[data-theme="light"] #artist{color:#1c2733}
+body[data-theme="light"] .credit{background:rgba(255,255,255,.96);color:#0b1220}
 </style>
 </head>
 <body data-homeSimple="1">
@@ -522,7 +540,7 @@ body[data-theme="light"] #dua p{color:#14181d}
       <div class="srow"><span>الوضع الليلي (تعتيم)</span><button class="mbtn" id="dimBtn">تشغيل / إيقاف</button></div>
       <div class="srow"><span>دعاء الركوب بصوتك</span><button class="mbtn" id="duaBtn">تشغيل</button></div>
       <div class="srow"><span>إعدادات الشاشة</span><button class="mbtn" id="sysBtn">فتح</button></div>
-      <div class="srow"><span>النسخة</span><span>v13.5</span></div>
+      <div class="srow"><span>النسخة</span><span>v13.6</span></div>
       <div class="srow"><span>تطوير م. علاء الغرباوي</span><span style="direction:ltr">01008789064</span></div>
     </div>
   </div>
@@ -1084,13 +1102,13 @@ setTimeout(playDua,1200);
     var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * 256;
     return [x, y];
   }
-  /* v13.5 realistic offline map: Google-dark style palette */
-  var CV_ROAD = { motorway: ['#f2994a', 8], trunk: ['#eda33c', 7],
-    primary: ['#e8d096', 5.6], secondary: ['#dde3ea', 5], tertiary: ['#b3becb', 4.2],
-    residential: ['#64758c', 3.0], living_street: ['#55657a', 3],
-    service: ['#49586c', 2.4], unclassified: ['#64758c', 3.0], track: ['#425064', 1.8],
-    pedestrian: ['#6b7a8e', 2.2], footway: ['#4d5c70', 1.4], path: ['#46566a', 1.3],
-    steps: ['#4d5c70', 1.3], cycleway: ['#3f6b5c', 1.6] };
+  /* v13.6 clarity boost: bigger labels, brighter/wider roads, dark casing, 2x canvas */
+  var CV_ROAD = { motorway: ['#ffa63d', 9.2], trunk: ['#ffb340', 8.2],
+    primary: ['#f2dd9e', 6.6], secondary: ['#f4f7fb', 6.0], tertiary: ['#d3deeb', 5.2],
+    residential: ['#93a5bc', 4.0], living_street: ['#8296ae', 3.8],
+    service: ['#71839b', 3.2], unclassified: ['#93a5bc', 4.0], track: ['#5f7189', 2.4],
+    pedestrian: ['#93a5bc', 3.0], footway: ['#6d8099', 2.0], path: ['#637691', 1.9],
+    steps: ['#6d8099', 1.9], cycleway: ['#4d8a72', 2.3] };
   var cvLastDraw = 0;
   function cvDraw(force) {
     if (!cv.on || !cv.ctx || document.hidden) return;
@@ -1104,14 +1122,14 @@ setTimeout(playDua,1200);
       var wrap = cv.canvas.parentElement;
       var W = wrap.clientWidth, H = wrap.clientHeight;
       if (!W || !H) return;
-      var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      var dpr = Math.min(2.5, Math.max(2, window.devicePixelRatio || 1)); /* v13.6 supersample: crisp on 640x375/DPR1.6 */
       var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
       if (cv.canvas.width !== bw || cv.canvas.height !== bh) {
         cv.canvas.width = bw; cv.canvas.height = bh;
       }
       var ctx = cv.ctx;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#283446'; ctx.fillRect(0, 0, W, H);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#202c3e'; ctx.fillRect(0, 0, W, H);
       var zoom = Math.max(5, Math.min(16, mapState.zoom));
       var z = Math.max(5, Math.min(14, Math.round(zoom)));
       var scale = Math.pow(2, zoom - z);
@@ -1156,37 +1174,37 @@ setTimeout(playDua,1200);
       }
       drawLayer('earth', function (f, tx, ty) {
         if (f.type !== 3) return;
-        ctx.fillStyle = '#2d3a4c'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#263449'; path(f, tx, ty); ctx.fill();
       });
       drawLayer('landuse', function (f, tx, ty) {
         var kind = f.props.kind || '';
         ctx.fillStyle =
-          /park|garden|grass|forest|wood|meadow|village_green|recreation|cemetery|golf/.test(kind) ? '#1e3d2f' :
-          /pitch|playground/.test(kind) ? '#24503a' :
-          /university|school|college|hospital/.test(kind) ? '#343150' :
+          /park|garden|grass|forest|wood|meadow|village_green|recreation|cemetery|golf/.test(kind) ? '#1a382a' :
+          /pitch|playground/.test(kind) ? '#214a35' :
+          /university|school|college|hospital/.test(kind) ? '#2f2c48' :
           /industrial|commercial|retail/.test(kind) ? '#2e3442' :
-          /pedestrian|platform|parking/.test(kind) ? '#39465a' :
-          /residential|other/.test(kind) ? '#323f52' : '#2f3b4d';
+          /pedestrian|platform|parking/.test(kind) ? '#334154' :
+          /residential|other/.test(kind) ? '#2b3850' : '#29364a';
         path(f, tx, ty); ctx.fill();
       });
       drawLayer('water', function (f, tx, ty) {
         if (f.type === 3) {
-          ctx.fillStyle = '#123a5c'; path(f, tx, ty); ctx.fill();
-          ctx.strokeStyle = 'rgba(64,145,200,.55)'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.fillStyle = '#164a73'; path(f, tx, ty); ctx.fill();
+          ctx.strokeStyle = 'rgba(110,190,240,.8)'; ctx.lineWidth = 2.2; ctx.stroke();
         } else if (f.type === 2) {
-          ctx.strokeStyle = '#16456e'; ctx.lineWidth = Math.max(3, 7 * scale);
+          ctx.strokeStyle = '#1a5482'; ctx.lineWidth = Math.max(4, 8.5 * scale);
           ctx.lineCap = 'round'; path(f, tx, ty); ctx.stroke();
-          ctx.strokeStyle = 'rgba(90,170,225,.35)'; ctx.lineWidth = Math.max(1.2, 2.4 * scale);
+          ctx.strokeStyle = 'rgba(130,200,245,.5)'; ctx.lineWidth = Math.max(1.8, 3.2 * scale);
           path(f, tx, ty); ctx.stroke();
         }
       });
       drawLayer('buildings', function (f, tx, ty) {
         if (z < 13) return;
-        ctx.fillStyle = '#47566d'; path(f, tx, ty); ctx.fill();
-        ctx.strokeStyle = 'rgba(18,26,38,.85)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#57687f'; path(f, tx, ty); ctx.fill();
+        ctx.strokeStyle = 'rgba(8,14,24,.95)'; ctx.lineWidth = 1.5; ctx.stroke();
       });
       drawLayer('boundaries', function (f, tx, ty) {
-        ctx.strokeStyle = 'rgba(160,175,195,.4)'; ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(185,200,220,.55)'; ctx.lineWidth = 1.9;
         ctx.setLineDash([7, 6]); path(f, tx, ty); ctx.stroke(); ctx.setLineDash([]);
       });
       // roads: paths/rail/minor first, major last; casing + fill + lane centreline
@@ -1208,10 +1226,10 @@ setTimeout(playDua,1200);
           var major = kd==='motorway'||kd==='trunk'||kd==='primary';
           var mid = kd==='secondary'||kd==='tertiary';
           var wf = major ? 1.18 : mid ? 1.0 : 0.92;
-          var w = Math.max(kd==='footway'||kd==='path' ? 1 : 1.6,
+          var w = Math.max(kd==='footway'||kd==='path' ? 1.5 : 2.2,
                            st[1] * Math.pow(scale, 0.72) * wf * (z >= 14 ? 1.12 : z <= 11 ? 0.8 : 1));
-          var casing = major ? '#151d29' : mid ? '#1a2331' : '#1e2837';
-          var cw = w + (major ? 3.2 : mid ? 2.4 : 1.5);
+          var casing = major ? '#0b111c' : mid ? '#101826' : '#141f2e';
+          var cw = w + (major ? 4.4 : mid ? 3.4 : 2.4);
           if (f.props.is_bridge) {  // bridge shadow so interchanges read as raised
             ctx.save(); ctx.translate(0, 4);
             strokeRoad(f, tx, ty, 'rgba(0,0,0,.4)', cw + 3);
@@ -1220,9 +1238,9 @@ setTimeout(playDua,1200);
           strokeRoad(f, tx, ty, casing, cw, f.props.is_tunnel ? [10, 8] : null);
           strokeRoad(f, tx, ty, st[0], w);
           if (z >= 13 && (kd==='motorway'||kd==='trunk'||kd==='primary'))
-            strokeRoad(f, tx, ty, 'rgba(255,255,255,.6)', 1.3, [16, 14]);
+            strokeRoad(f, tx, ty, 'rgba(255,255,255,.8)', 1.9, [16, 14]);
           else if (z >= 14 && kd==='secondary')
-            strokeRoad(f, tx, ty, 'rgba(255,255,255,.4)', 1.1, [12, 12]);
+            strokeRoad(f, tx, ty, 'rgba(255,255,255,.55)', 1.6, [12, 12]);
         });
       });
       // rail / metro: grey line with sleeper dashes
@@ -1230,7 +1248,7 @@ setTimeout(playDua,1200);
         var kd = f.props.kind_detail || '';
         if (kd !== 'rail' && kd !== 'subway' && kd !== 'light_rail') return;
         strokeRoad(f, tx, ty, '#202a38', Math.max(2.6, 4 * scale));
-        strokeRoad(f, tx, ty, '#7c8a9e', Math.max(1.4, 2 * scale));
+        strokeRoad(f, tx, ty, '#9fb0c4', Math.max(2, 2.8 * scale));
         strokeRoad(f, tx, ty, 'rgba(20,28,40,.8)', Math.max(1.4, 2 * scale), [3, 7]);
       });
       // subtle vignette for depth (cheap, one gradient)
@@ -1258,7 +1276,7 @@ setTimeout(playDua,1200);
         if (!labelFree(px, py, w, size + 14)) return false;
         labelBoxes.push([px, py, w, size + 14]);
         ctx.font = '900 ' + size + 'px "Noto Kufi Arabic","Noto Sans Arabic",Cairo,sans-serif';
-        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(5,10,20,.98)'; ctx.lineWidth = Math.max(8, size * 0.42); ctx.lineJoin = 'round';
         ctx.strokeText(nm, px, py); ctx.fillStyle = color; ctx.fillText(nm, px, py);
         return true;
       }
@@ -1283,7 +1301,7 @@ setTimeout(playDua,1200);
         labelBoxes.push([mx, my, w, size + 16]);
         ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
         ctx.font = '900 ' + size + 'px "Noto Kufi Arabic","Noto Sans Arabic",Cairo,sans-serif';
-        ctx.strokeStyle = 'rgba(16,24,38,.95)'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(5,10,20,.98)'; ctx.lineWidth = Math.max(8, size * 0.4); ctx.lineJoin = 'round';
         ctx.strokeText(nm, 0, 0); ctx.fillStyle = color; ctx.fillText(nm, 0, 0);
         ctx.restore();
         return true;
@@ -1322,13 +1340,13 @@ setTimeout(playDua,1200);
           }
         });
         if (labelled && nm && best && !roadNames[nm]) {
-          var size = (kd==='motorway'||kd==='trunk') ? 23 : kd==='primary' ? 21 :
-                     kd==='secondary' ? 20 : kd==='tertiary' ? 18 : 16;
+          var size = (kd==='motorway'||kd==='trunk') ? 28 : kd==='primary' ? 26 :
+                     kd==='secondary' ? 24 : kd==='tertiary' ? 22 : 20;
           var need = Math.max(105, nm.length * size * 0.58);
           if (bestLen >= need)
             roadLabelCands.push({ nm: nm, a: best[0], b: best[1], size: size,
               pri: major ? 0 : kd==='tertiary' ? 1 : 2,
-              color: kd==='motorway'||kd==='trunk' ? '#ffd9a0' : '#ffffff' });
+              color: kd==='motorway'||kd==='trunk' ? '#ffe3b3' : '#ffffff' });
         }
       });
       // current-road highlight (route-like glow under the car)
@@ -1342,18 +1360,18 @@ setTimeout(playDua,1200);
           hl.forEach(function (pt, i) { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
           ctx.stroke(); if (dash) ctx.setLineDash([]);
         }
-        hlStroke('rgba(45,212,191,.32)', 15);
-        hlStroke('rgba(45,212,191,.92)', 6.5);
+        hlStroke('rgba(45,212,191,.4)', 19);
+        hlStroke('rgba(45,212,191,.95)', 8);
         hlStroke('rgba(255,255,255,.85)', 2, [2, 12]);
       }
       roadLabelCands.sort(function (x, y) { return x.pri - y.pri; });
       var roadLabelsDrawn = 0;
       roadLabelCands.forEach(function (c) {
-        if (roadLabelsDrawn >= (mapOpen ? 9 : 6) || roadNames[c.nm]) return;
+        if (roadLabelsDrawn >= (mapOpen ? 8 : 5) || roadNames[c.nm]) return;
         var mx = (c.a[0] + c.b[0]) / 2, my = (c.a[1] + c.b[1]) / 2;
         var ang = Math.atan2(c.b[1] - c.a[1], c.b[0] - c.a[0]);
         if (ang > Math.PI/2) ang -= Math.PI; else if (ang < -Math.PI/2) ang += Math.PI;
-        var off = 15;
+        var off = 19;
         mx += Math.sin(ang) * off; my -= Math.cos(ang) * off;
         if (drawRoadLabel(c.nm, mx, my, ang, c.size, c.color)) {
           roadNames[c.nm] = 1; roadLabelsDrawn++;
@@ -1382,7 +1400,7 @@ setTimeout(playDua,1200);
         if (!best || bestLen < 130) return;
         var ang = Math.atan2(best[1][1]-best[0][1], best[1][0]-best[0][0]);
         if (ang > Math.PI/2) ang -= Math.PI; else if (ang < -Math.PI/2) ang += Math.PI;
-        if (drawRoadLabel(nm, (best[0][0]+best[1][0])/2, (best[0][1]+best[1][1])/2, ang, 20, '#8fd0f2'))
+        if (drawRoadLabel(nm, (best[0][0]+best[1][0])/2, (best[0][1]+best[1][1])/2, ang, 24, '#a8dcf7'))
           roadNames[nm] = 1;
       });
       // place / neighbourhood labels
@@ -1394,7 +1412,7 @@ setTimeout(playDua,1200);
         if ((f.props.min_zoom || 0) > z + 1) return;
         var k = 256 / f.extent, pt = f.paths[0][0];
         var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        var size = f.props.kind === 'neighbourhood' ? 23 : 20;
+        var size = f.props.kind === 'neighbourhood' ? 28 : 24;
         if (drawLabel(nm, px, py, size, '#f4f7fb')) placeSeen[nm] = 1;
       });
       // POIs: few, important, with a coloured dot (home too, decluttered)
@@ -1419,12 +1437,12 @@ setTimeout(playDua,1200);
                           d: (px-cxp)*(px-cxp) + (py-cyp)*(py-cyp) });
         });
         poiCands.sort(function (x, y) { return x.pri - y.pri || x.d - y.d; });
-        var poiDrawn = 0, poiMax = mapOpen ? 12 : 5;
+        var poiDrawn = 0, poiMax = mapOpen ? 10 : 4;
         poiCands.forEach(function (c) {
           if (poiDrawn >= poiMax) return;
-          if (!drawLabel(c.nm, c.px, c.py - 16, 17, '#e8eef6')) return;
-          ctx.fillStyle = c.col; ctx.strokeStyle = '#101826'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.arc(c.px, c.py + 4, 6, 0, 7); ctx.fill(); ctx.stroke();
+          if (!drawLabel(c.nm, c.px, c.py - 18, 20, '#ffffff')) return;
+          ctx.fillStyle = c.col; ctx.strokeStyle = '#0a1220'; ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.arc(c.px, c.py + 5, 7.5, 0, 7); ctx.fill(); ctx.stroke();
           poiDrawn++;
         });
       }
@@ -1460,7 +1478,7 @@ setTimeout(playDua,1200);
         grad.addColorStop(0, '#4a9bf5'); grad.addColorStop(1, '#1558b0');
         ctx.fillStyle = grad; ctx.fill();
         ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(0, -32); ctx.lineTo(21, 24); ctx.lineTo(0, 13); ctx.closePath();
         ctx.fillStyle = 'rgba(10,45,95,.38)'; ctx.fill();
