@@ -184,6 +184,107 @@ body{font-weight:700;color:#0b1220}
 .navtile{padding:10px 14px}.pt{padding:4px 2px}.prayer .h{margin-bottom:5px}
 .trow{padding:4px 12px;margin-bottom:4px}.dock{height:68px}
 .prayer{padding-bottom:6px}.pt b{line-height:1.15}
+
+/* ===== v13.0 dark premium (approved preview 2026-12-17) ===== */
+html,body{background:#05080f}
+body{color:#fff;font-family:"Noto Kufi Arabic","Noto Sans Arabic",Cairo,Tahoma,sans-serif}
+button{color:#fff}
+#stage{background:radial-gradient(900px 600px at 85% -10%,#16324f 0%,#0a1220 55%,#060b14 100%)}
+#home{display:block}
+.top{position:absolute;right:0;top:0;width:446px;height:74px;padding:14px 22px 0;align-items:flex-start;z-index:8}
+.clockwrap{display:contents}
+#clock{font-size:46px;font-weight:900;letter-spacing:1px}
+#date{font-size:16px;font-weight:800;color:#cbd5e1;text-align:left;max-width:230px;line-height:1.5}
+.chip{position:absolute;left:-560px;top:18px;background:rgba(10,17,30,.88);border:1px solid rgba(45,212,191,.55);padding:9px 22px;font-size:18px;font-weight:800;white-space:nowrap;z-index:9}
+.chip.pulse{animation:none;background:#0f766e}
+.main{display:block;padding:0}
+.col{position:absolute;right:0;top:78px;width:446px;height:432px;padding:0 22px;display:flex;flex-direction:column;gap:10px;z-index:7}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:26px;box-shadow:none;padding:10px 16px}
+.speedcard{order:0;display:flex;align-items:center;gap:14px}
+.tiles{order:1}.music{order:2}.prayer{order:3}
+#ring{position:relative;width:134px;height:134px;flex:none;direction:ltr}
+#ring svg{transform:rotate(-90deg)}
+#ringArc{transition:stroke-dashoffset .45s ease}
+#speedNum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#speed{font-size:56px;font-weight:900;line-height:.95;direction:ltr}
+#speed.over{color:#ef4444}
+#speedNum small{font-size:16px;font-weight:900;color:#2dd4bf}
+.trip{flex:1;min-width:0}
+.name{font-size:20px;font-weight:900;color:#f5b544;margin-bottom:8px;white-space:nowrap;animation:none}
+.trip .h{display:none}
+.trow{background:rgba(255,255,255,.07);border:0;border-radius:14px;padding:6px 12px;margin-bottom:7px}
+.trow small{font-size:16px;font-weight:800;color:#cbd5e1}
+.trow b{font-size:23px}
+.trow b span{font-size:15px;color:#2dd4bf}
+.tlast{font-size:15px;font-weight:800;color:#cbd5e1}
+.tlast b{color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.navtile{border-radius:24px;padding:12px 16px;font-size:29px;font-weight:900;color:#fff;box-shadow:0 16px 32px rgba(0,0,0,.35)}
+#navHome{background:linear-gradient(135deg,#0d9488,#14b8a6)!important}
+#navWork{background:linear-gradient(135deg,#1d4ed8,#3b82f6)!important}
+.navtile .ic{width:50px;height:50px;border-radius:18px;background:rgba(255,255,255,.22)!important;color:#fff!important}
+.navtile .ic svg{width:30px;height:30px}
+.navtile small{font-size:15px;font-weight:800;color:rgba(255,255,255,.92)!important;white-space:nowrap}
+.music{display:flex;align-items:center;gap:13px}
+.cover{width:54px;height:54px;border-radius:18px}
+#song{font-size:23px;font-weight:900;max-width:170px}
+#artist{font-size:17px;font-weight:800;color:#cbd5e1;max-width:170px}
+.controls button{color:#fff;font-size:26px}
+#play{width:54px;height:54px;background:#f5b544;color:#111827;font-size:23px;font-weight:900;box-shadow:none}
+.prayer .h{display:none}
+.ptimes{display:flex;gap:8px}
+.pt{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:6px 2px}
+.pt small{font-size:17px;font-weight:800;color:#cbd5e1}
+.pt b{font-size:22px}
+.pt.next{background:#0f766e;border-color:#2dd4bf;box-shadow:none}
+.pt.next small{color:#99f6e4}
+.mapcard{position:absolute;left:0;top:0;width:578px;height:600px;border-radius:0;border:0;box-shadow:none;background:#101722}
+#homeMapMsg{color:#cbd5e1;font-size:20px;font-weight:800}
+.mapopen,.maphint,.carscene{display:none!important}
+.homemap-ctrl{top:86px;left:18px;gap:10px}
+.homemap-ctrl button{width:56px;height:56px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(10,17,30,.88);color:#fff;font-size:28px;font-weight:900;box-shadow:none}
+.homemap-ctrl button.followbtn{font-size:16px;color:#2dd4bf}
+.homemap-ctrl button.paused{background:#0f766e;color:#fff}
+.credit{left:18px;right:auto;bottom:16px;background:rgba(10,17,30,.85);color:#e2e8f0;font-size:16px;font-weight:800;padding:6px 18px}
+.dock{position:absolute;right:0;bottom:0;width:446px;height:84px;padding:8px 14px 14px;background:transparent;border:0;box-shadow:none;z-index:8}
+.dock button{flex:1;font-size:15px;font-weight:900;color:#e2e8f0;padding:8px 2px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin:0 3px;white-space:nowrap}
+.dock button.on{color:#2dd4bf;background:rgba(45,212,191,.12)}
+.dock .ic svg{width:28px;height:28px}
+/* panels dark */
+.panel{background:radial-gradient(900px 600px at 85% -10%,#16324f 0%,#0a1220 55%,#060b14 100%)}
+.phead h2{font-size:26px}
+.close{background:#0f766e;color:#fff;font-size:19px}
+#mapWrap{background:#101722}
+#mapMsg{color:#cbd5e1}
+.map-ctrl button{border:1px solid rgba(255,255,255,.25);background:rgba(10,17,30,.88);color:#fff;box-shadow:none}
+#mapSpeed{background:rgba(10,17,30,.9);border:1px solid rgba(45,212,191,.55)}
+.mrow,.odo,.srow,.appbtn{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:none;color:#fff}
+.mname small,.msub,.appsmsg{color:#cbd5e1}
+.mbtn{background:#0f766e;color:#fff}
+.odo input{background:rgba(10,17,30,.9);border:1px solid rgba(255,255,255,.25);color:#fff}
+#dua{background:rgba(10,17,30,.97);border-color:#2dd4bf}
+#dua h3{color:#2dd4bf}
+#dua p{color:#fff}
+#toast{background:#0f766e;color:#fff}
+
+/* v13 fit fixes */
+.top{height:70px;padding-top:10px}
+#date{font-size:15px;max-width:252px}
+.col{top:74px;height:438px;gap:8px}
+#ring{width:118px;height:118px}
+#ring svg{width:118px;height:118px}
+#speed{font-size:50px}
+.card{padding:8px 14px}
+.trow{padding:4px 12px;margin-bottom:5px}
+.name{margin-bottom:6px}
+.navtile{padding:10px 14px;font-size:27px}
+.navtile .ic{width:46px;height:46px}
+.cover{width:48px;height:48px}
+#play{width:48px;height:48px}
+.pt{padding:4px 2px}
+.pt b{font-size:21px;line-height:1.2}
+body{line-height:1.3}.trow,.pt,.navtile{line-height:1.25}
+#date{font-size:14px;line-height:1.4}.top{padding-top:8px}.dock button{font-size:14px;margin:0 2px;padding:8px 1px}
 </style>
 </head>
 <body data-homeSimple="1">
@@ -196,17 +297,13 @@ body{font-weight:700;color:#0b1220}
     <div class="main">
       <div class="col">
         <div class="card speedcard">
-          <svg id="gauge" viewBox="0 0 240 198">
-            <circle cx="120" cy="104" r="92" fill="#fbfcfd" stroke="#e6eaef" stroke-width="2"/>
-            <g id="gticks"></g>
-            <path id="gred" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
-            <path id="garc" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
-            <g id="needle"><polygon points="120,96 196,104 120,112" fill="#dc2626"/><circle cx="120" cy="104" r="11" fill="#14181d"/><circle cx="120" cy="104" r="4.5" fill="#fff"/></g>
-            <image id="gcar" x="98" y="122" width="44" height="52" preserveAspectRatio="xMidYMid slice" opacity="0.95"/>
-            <text x="120" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#3f4a57">km/h</text>
-          </svg>
+          <div id="ring"><svg width="134" height="134" viewBox="0 0 168 168">
+<circle cx="84" cy="84" r="74" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="15"/>
+<circle id="ringArc" cx="84" cy="84" r="74" fill="none" stroke="#2dd4bf" stroke-width="15" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+<circle cx="84" cy="84" r="74" fill="none" stroke="#ef4444" stroke-width="15" stroke-dasharray="40 425" stroke-dashoffset="-425"/>
+</svg><div id="speedNum"><span id="speed">0</span><small>كم / ساعة</small></div></div>
           <div class="trip">
-            <div style="text-align:center;margin-bottom:4px"><span id="speed">0</span> <span class="unit">كم/س</span><div class="name">علاء الغرباوي</div></div>
+            <div class="name">أهلاً علاء الغرباوي</div>
             <div class="h">ملخص الرحلة</div>
             <div class="trow"><small>المسافة</small><b><span id="tripDist">0.0</span> <span>كم</span></b></div>
             <div class="trow"><small>مدة القيادة</small><b id="tripDur">0 د</b></div>
@@ -377,19 +474,13 @@ var speed=0,lastBearing=-1,lean=0,nativeActive=false;
 /* analog gauge 0-220, light premium */
 function gPt(kmh,r){var a=(150+Math.min(kmh,220)/220*240)*Math.PI/180;return[120+r*Math.cos(a),104+r*Math.sin(a)]}
 function gArc(a,b,r){var p1=gPt(a,r),p2=gPt(b,r);return'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+r+' '+r+' 0 '+(b-a>165?1:0)+' 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
-(function(){var g=$('gticks'),h='';
-  for(var v=0;v<=220;v+=10){var major=v%20===0,p1=gPt(v,major?76:81),p2=gPt(v,88);
-    h+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+(v>120?'#dc2626':'#9aa4b0')+'" stroke-width="'+(major?3:1.6)+'"/>';
-    if(major){var t=gPt(v,63);h+='<text x="'+t[0].toFixed(1)+'" y="'+(t[1]+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="900" fill="'+(v>120?'#dc2626':'#3c434c')+'">'+v+'</text>'}}
-  g.innerHTML=h;$('gred').setAttribute('d',gArc(120,220,88));
-  try{$('gcar').setAttribute('href',$('car').src)}catch(e){}})();
+/* speed ring v13 */
 function setSpeed(kmh){kmh=Math.max(0,Math.round(kmh));
   if(kmh===speed&&speed!==0)return;speed=kmh;
   var el=$('speed');el.textContent=kmh;el.classList.toggle('over',kmh>120);
   $('mapSpeedVal').textContent=kmh;
-  var ga=$('garc');ga.setAttribute('d',kmh>0?gArc(0,Math.min(kmh,220),88):'M0 0');
-  ga.style.stroke=kmh>120?'#dc2626':'#0f766e';
-  $('needle').style.transform='rotate('+(150+Math.min(kmh,220)/220*240)+'deg)';
+  var ra=$('ringArc');if(ra){ra.style.strokeDashoffset=String(465-465*Math.min(kmh,220)/220);
+  ra.style.stroke=kmh>120?'#ef4444':'#2dd4bf'}
   var dur=kmh>3?Math.max(0.16,2.4-kmh/60).toFixed(2)+'s':'';
   ['lane1','lane2'].forEach(function(id){var l=$(id);
     l.style.animationPlayState=kmh>3?'running':'paused';
@@ -825,10 +916,10 @@ setTimeout(playDua,1200);
     var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n * 256;
     return [x, y];
   }
-  var CV_ROAD = { motorway: ['#f97316', 7], trunk: ['#f59e0b', 6.5],
-    primary: ['#fbbf24', 6], secondary: ['#ffffff', 5], tertiary: ['#ffffff', 4.2],
-    residential: ['#ffffff', 3.6], living_street: ['#f8fafc', 3],
-    service: ['#f1f5f9', 2.6], unclassified: ['#ffffff', 3.6], track: ['#c9b992', 2] };
+  var CV_ROAD = { motorway: ['#f59e0b', 7], trunk: ['#fbbf24', 6.5],
+    primary: ['#e2e8f0', 5], secondary: ['#cbd5e1', 4.6], tertiary: ['#94a3b8', 4.2],
+    residential: ['#46536b', 3.6], living_street: ['#39465e', 3],
+    service: ['#333f55', 2.6], unclassified: ['#46536b', 3.6], track: ['#2c3648', 2] };
   var cvLastDraw = 0;
   function cvDraw(force) {
     if (!cv.on || !cv.ctx || document.hidden) return;
@@ -849,7 +940,7 @@ setTimeout(playDua,1200);
       }
       var ctx = cv.ctx;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#e3ddca'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#101722'; ctx.fillRect(0, 0, W, H);
       var zoom = Math.max(5, Math.min(16, mapState.zoom));
       var z = Math.max(5, Math.min(14, Math.round(zoom)));
       var scale = Math.pow(2, zoom - z);
@@ -883,20 +974,20 @@ setTimeout(playDua,1200);
         });
       }
       drawLayer('earth', function (f, tx, ty) {
-        ctx.fillStyle = '#e8e2cf'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#131b29'; path(f, tx, ty); ctx.fill();
       });
       drawLayer('landuse', function (f, tx, ty) {
         var kind = f.props.kind || '';
-        ctx.fillStyle = /park|grass|forest|wood|meadow/.test(kind) ? '#a9d69a' :
-          /university|school|hospital/.test(kind) ? '#c9bfe8' : '#ddd5bd';
+        ctx.fillStyle = /park|grass|forest|wood|meadow/.test(kind) ? '#14332b' :
+          /university|school|hospital/.test(kind) ? '#232038' : '#1a2436';
         path(f, tx, ty); ctx.fill();
       });
       drawLayer('water', function (f, tx, ty) {
-        ctx.fillStyle = '#6fb3e0'; ctx.strokeStyle = '#3d84b8'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#0e3a5c'; ctx.strokeStyle = '#1d6fa8'; ctx.lineWidth = 2;
         path(f, tx, ty); if (f.type === 3) ctx.fill(); else ctx.stroke();
       });
       drawLayer('buildings', function (f, tx, ty) {
-        ctx.fillStyle = '#c9bb9c'; path(f, tx, ty); ctx.fill();
+        ctx.fillStyle = '#1e293b'; path(f, tx, ty); ctx.fill();
       });
       // roads: minor first, major last
       var order = ['track', 'service', 'living_street', 'residential', 'unclassified',
@@ -905,7 +996,7 @@ setTimeout(playDua,1200);
         drawLayer('roads', function (f, tx, ty) {
           if ((f.props.kind_detail || '') !== kd) return;
           var st = CV_ROAD[kd];
-          ctx.strokeStyle = '#4b5563'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * (z >= 13 ? 1.5 : 1));
+          ctx.strokeStyle = '#0a1220'; ctx.lineWidth = Math.max(2.2, (st[1] + 2.6) * scale * (z >= 13 ? 1.5 : 1));
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           path(f, tx, ty); ctx.stroke();
           ctx.strokeStyle = st[0]; ctx.lineWidth = Math.max(1, st[1] * scale * (z >= 13 ? 1.4 : 1));
@@ -920,9 +1011,9 @@ setTimeout(playDua,1200);
         if (!nm || !f.paths[0]) return;
         var k = 256 / f.extent, pt = f.paths[0][0];
         var px = ox + (tx * 256 + pt[0] * k) * scale, py = oy + (ty * 256 + pt[1] * k) * scale;
-        ctx.font = '800 ' + (z >= 13 ? 24 : 27) + 'px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 6;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#0b1220'; ctx.fillText(nm, px, py);
+        ctx.font = '900 ' + (z >= 13 ? 24 : 27) + 'px Cairo, sans-serif';
+        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 7;
+        ctx.strokeText(nm, px, py); ctx.fillStyle = '#ffffff'; ctx.fillText(nm, px, py);
       });
       var labelBoxes = [];
       if (z >= 14) drawLayer('pois', function (f, tx, ty) {
@@ -935,9 +1026,9 @@ setTimeout(playDua,1200);
           if (Math.abs(bb[0] - px) < 130 && Math.abs(bb[1] - py) < 32) return;
         }
         labelBoxes.push([px, py]);
-        ctx.font = '800 20px Cairo, sans-serif';
-        ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 5;
-        ctx.strokeText(nm, px, py); ctx.fillStyle = '#17202b'; ctx.fillText(nm, px, py);
+        ctx.font = '900 19px Cairo, sans-serif';
+        ctx.strokeStyle = 'rgba(10,18,32,.95)'; ctx.lineWidth = 6;
+        ctx.strokeText(nm, px, py); ctx.fillStyle = '#e2e8f0'; ctx.fillText(nm, px, py);
       });
       // search pin
       if (cv.pin) {
@@ -955,7 +1046,7 @@ setTimeout(playDua,1200);
         var gx = ox + gp[0] * scale, gy = oy + gp[1] * scale;
         ctx.save(); ctx.translate(gx, gy);
         ctx.rotate((mapState.bearing >= 0 ? mapState.bearing : 0) * Math.PI / 180);
-        ctx.fillStyle = '#0f766e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#2dd4bf'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(12, 13); ctx.lineTo(0, 6);
         ctx.lineTo(-12, 13); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
